@@ -145,7 +145,7 @@ const COLOR = { thirsty: getComputedStyle(document.documentElement).getPropertyV
 const TRAYS = [
   { name: 'Tray 1', kind: 'Tomato', plan: [] },
   { name: 'Tray 2', kind: 'Tomato', plan: [{ at: 8, pool: 'dry tomato', rate: [0.25, 0.75], ramp: 30 }] },
-  { name: 'Tray 3', kind: 'Tobacco', plan: [{ at: 34, pool: 'dry tobacco', rate: [0.3, 0.6], ramp: 20 }] },
+  { name: 'Tray 3', kind: 'Tomato', plan: [{ at: 34, pool: 'dry tomato', rate: [0.3, 0.6], ramp: 20 }] },
   { name: 'Tray 4', kind: 'Tomato', plan: [{ at: 56, pool: 'cut tomato', rate: [0.9, 0.35], ramp: 15 }] },
 ];
 const NOISE_RATE = 0.12;            // background sounds per real second, per tray
@@ -261,18 +261,25 @@ function hear(tr, clip, isNoise) {
 }
 
 function decide(tr) {
-  const recent = (k, win) => tr.events.filter(e => e.pred === k && t - e.t < win).length;
-  const th = recent('thirsty', 30), cu = recent('cut', 20), plant = tr.events.filter(e => e.pred !== 'noise').length;
-  tr.el.querySelector('.meta').textContent = `${plant} plant clicks in the last hour`;
-  if (tr.state === 'ok' && cu >= 3) alert(tr, 'cut', 'STEM DAMAGED', 'cut');
-  else if (tr.state === 'ok' && th >= 4) alert(tr, 'thirsty', 'THIRSTY', 'alert');
+  // one click can be wrong; decide on a majority vote of the plant clicks in the last 30 minutes
+  const win = tr.events.filter(e => e.pred !== 'noise' && t - e.t < 30);
+  const th = win.filter(e => e.pred === 'thirsty').length, cu = win.length - th;
+  const plant = tr.events.filter(e => e.pred !== 'noise').length;
+  if (tr.state === 'ok') tr.el.querySelector('.meta').textContent = `${plant} plant clicks in the last hour`;
+  if (tr.state === 'ok' && win.length >= 8 && th !== cu) {
+    if (th > cu) alert(tr, 'thirsty', 'THIRSTY', 'alert', `${th} of ${win.length} clicks say thirsty`);
+    else alert(tr, 'cut', 'STEM DAMAGED', 'cut', `${cu} of ${win.length} clicks say stem cut`);
+  } else if (tr.state !== 'ok') {
+    const k = tr.state === 'thirsty' ? th : cu;
+    tr.el.querySelector('.meta').textContent = `${k} of ${win.length} clicks say ${tr.state === 'thirsty' ? 'thirsty' : 'stem cut'}`;
+  }
   sparkline(tr);
 }
-function alert(tr, s, txt, clip) {
-  setState(tr, s, txt);
+function alert(tr, s, txt, clip, why) {
+  setState(tr, s, txt, why);
   say(clip);
   sent += 6;
-  log(`ALERT ${tr.T.name}: ${txt.toLowerCase()} · crew told out loud`, 'al');
+  log(`ALERT ${tr.T.name}: ${txt.toLowerCase()} (${why}) · crew told out loud`, 'al');
   if (firstAlert === null) { firstAlert = t; $('kCrew').textContent = fmt(t); $('kEarth').textContent = fmt(t + 44); }
 }
 

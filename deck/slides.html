@@ -130,21 +130,27 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
 <!-- 5 DEMO -->
 <section class="slide" id="s5" style="background:var(--night);color:#fff">
   <div class="pad">
-    <span class="chip g">Working prototype · live on stage</span>
-    <div class="h" style="font-size:80px;margin-top:30px;">Hear it. Then watch a pot <span style="color:#4ADE80">ask for water.</span></div>
-    <div style="display:grid;grid-template-columns:800px 1fr;gap:80px;margin-top:44px;align-items:start;">
-      <div style="display:flex;flex-direction:column;gap:28px;">
-        <img class="shot" src="assets/shots/thirsty.png" style="width:100%">
-        <img class="shot" src="assets/shots/fine.png" style="width:100%">
+    <span class="chip g">Working software prototype · live on stage</span>
+    <div class="h" style="font-size:80px;margin-top:30px;">A Mars greenhouse that <span style="color:#4ADE80">hears its plants.</span></div>
+    <div style="display:grid;grid-template-columns:900px 1fr;gap:70px;margin-top:90px;align-items:start;">
+      <div style="background:#0C0A09;border-radius:26px;padding:26px;box-shadow:0 0 0 2px #2E2620;">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px"><span style="font:800 32px Jakarta">Sap<span style="color:#F26B3A">sonic</span></span><span style="font:600 20px Inter;color:#A39889">Mars Greenhouse Console</span><span style="margin-left:auto;font:700 18px Inter;padding:8px 16px;border-radius:999px;background:#4a1d08;color:#FFD3BF;border:1px solid #F26B3A">Dust storm: no sunlight</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px">
+          <div style="border:3px solid #4ADE80;background:#1E1915;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 1</div><div style="font:500 20px Inter;color:#A39889">Tomato</div></div><div style="font:800 36px Jakarta;color:#4ADE80">Healthy</div></div>
+          <div style="border:3px solid #F43F5E;background:#2a0f15;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 2</div><div style="font:500 20px Inter;color:#A39889">Tomato</div></div><div style="font:800 36px Jakarta;color:#F43F5E">THIRSTY</div></div>
+          <div style="grid-row:span 2;border-radius:22px;background:#050403;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;border:2px solid #2E2620"><div style="font:800 34px/1.15 Jakarta">NO LIGHT<br>camera is blind</div><div style="font:700 22px Inter;color:#4ADE80">● Sapsonic still hearing</div></div>
+          <div style="border:3px solid #F43F5E;background:#2a0f15;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 3</div><div style="font:500 20px Inter;color:#A39889">Tobacco</div></div><div style="font:800 36px Jakarta;color:#F43F5E">THIRSTY</div></div>
+          <div style="border:3px solid #FBBF24;background:#2a2008;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 4</div><div style="font:500 20px Inter;color:#A39889">Tomato</div></div><div style="font:800 36px Jakarta;color:#FBBF24">STEM CUT</div></div>
+        </div>
       </div>
       <div style="margin-top:-10px">
-        <div style="height:20px"></div><div class="step" data-n="1" data-t="Hear a real plant" data-d="Real thirsty-tomato recordings, slowed 11× so the whole room hears the clicks"></div>
-        <div class="step" data-n="2" data-t="Dry soil → it asks" data-d="Red alert + voice: “Your plant is thirsty”, in English, Tamil or Hindi"></div>
-        <div class="step" data-n="3" data-t="Water it → “Thank you”" data-d="Arduino + soil probe in a real pot, live on this table"></div>
+        <div style="height:20px"></div><div class="step" data-n="1" data-t="Replay a real Mars day" data-d="Real plant recordings our AI never heard in training. 1 second = 1 minute"></div>
+        <div class="step" data-n="2" data-t="A tray gets thirsty → it speaks" data-d="The AI names each click. The crew hears “Your plant is thirsty” in English, Tamil or Hindi"></div>
+        <div class="step" data-n="3" data-t="Dust storm → camera blind" data-d="No light, no picture. Sapsonic keeps listening and still warns the crew"></div>
       </div>
     </div>
   </div>
-  <div class="src" style="color:#9b948a">Screens from our prototype. Sound data: Tel Aviv University public dataset (CC0) [1][7].</div>
+  <div class="src" style="color:#9b948a">The states our console shows. Sound data: Tel Aviv University public dataset (CC0) [1][7]. Camera photo: NASA.</div>
 </section>
 
 <!-- 6 ARCHITECTURE -->
@@ -160,12 +166,12 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
     <div class="lane" style="margin-top:56px" data-label="EVERY DAY" data-c="mars">
       <div class="box" data-i="mic" data-t="Ultrasonic ear" data-d="MEMS mic, 20–100 kHz, near the plants" data-s="next"></div>
       <div class="box" data-i="cpu" data-t="Click finder" data-d="Raspberry Pi Pico picks out each click" data-s="next"></div>
-      <div class="box" data-i="sprout" data-t="Second opinion" data-d="Arduino + soil probe" data-s="built"></div>
+      <div class="box" data-i="sprout" data-t="Greenhouse console" data-d="Trays, voice alerts, dust-storm mode" data-s="built"></div>
       <div class="box" data-i="speaker" data-t="Alert" data-d="Voice + light; ~150 bytes/day to Earth" data-s="built"></div>
     </div>
     <div style="display:flex;gap:14px;margin-top:90px;align-items:center;">
       <span style="font:700 20px Inter;color:var(--mute);letter-spacing:.1em;margin-right:6px">STACK</span>
-      <span class="chip d">Python</span><span class="chip d">scikit-learn</span><span class="chip d">Arduino</span><span class="chip d">Web Serial</span><span class="chip d">HTML + Web Audio</span>
+      <span class="chip d">Python</span><span class="chip d">scikit-learn</span><span class="chip d">JavaScript</span><span class="chip d">Web Audio</span><span class="chip d">Canvas</span>
       <span style="margin-left:auto;display:flex;gap:20px;font:600 20px Inter"><span><b class="leaf">●</b> Built</span><span><b class="mars">●</b> Next build</span></span>
     </div>
   </div>
@@ -193,10 +199,10 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
 <section class="slide" id="s8">
   <div class="pad">
     <span class="chip g">Feasibility</span>
-    <div class="h" style="font-size:76px;margin-top:30px;">Built with basic parts. <span class="leaf">Honest about the rest.</span></div>
+    <div class="h" style="font-size:76px;margin-top:30px;">The software works. <span class="leaf">Honest about the rest.</span></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:56px;">
       <div class="col" data-c="leaf" data-i="check" data-t="Working today"
-        data-l="AI model trained on real plant recordings|Hear-a-plant demo, slowed 11×|Live pot: Arduino + soil probe|Voice alerts: English, Tamil, Hindi"></div>
+        data-l="AI model trained on real plant recordings|Hear-a-plant demo, slowed 11×|Mars greenhouse console, dust-storm mode|Voice alerts: English, Tamil, Hindi"></div>
       <div class="col" data-c="mars" data-i="zap" data-t="Next build"
         data-l="Ultrasonic MEMS mic + amplifier|Raspberry Pi Pico click finder|Target cost: under ₹1,500 an ear|Same mic is used in hobby bat detectors [8][9]"></div>
       <div class="col" data-c="sky" data-i="flask" data-t="How we'll prove it"

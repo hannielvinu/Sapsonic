@@ -15,8 +15,9 @@ Why listening suits Mars: it needs no light (dust storms, the two-week Moon nigh
 | Folder | What it does | Status |
 |---|---|---|
 | `prototype/train_sapsonic.py` | Learns plant sounds from the public Tel Aviv recordings; held-out accuracy, confusion matrix, audible slowed clips | Built |
-| `prototype/arduino/` | Alert node: soil probe + LED + buzzer, streams readings over USB | Built |
-| `prototype/web/` | One-screen demo: hear a real plant, see the accuracy, live pot that asks for water out loud | Built |
+| `prototype/web/index.html` | Mars Greenhouse Console: replays real held-out plant sounds through the trained model; trays turn red, the crew is warned out loud, dust-storm mode | Built |
+| `prototype/arduino/` | Optional soil-probe alert node (second opinion) | Built, optional |
+| `prototype/web/lab.html` | Hear single plant clips, see the accuracy | Built |
 | Ultrasonic ear (MEMS mic + Raspberry Pi Pico) | Hears clicks from live plants | Next build |
 | `deck/` | Presentation (PDF + PPTX) and its HTML source | Built |
 

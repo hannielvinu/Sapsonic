@@ -5,14 +5,16 @@ const { chromium } = require("playwright");
 const pptxgen = require("pptxgenjs");
 
 const NOTES = [
-  "Good morning. We are team Sapsonic, Track 4, Remote Monitoring. Before we explain anything, one question.",
-  "How many of you have had a plant die at home? (wait) Your plant was crying for days. You just couldn't hear it. In 2023, Tel Aviv University recorded it: a thirsty plant makes 30 to 50 clicks an hour. As loud as us talking, but too high for our ears. And it starts before the plant looks dry.",
-  "In 2015, flowers on the Space Station got mould. The fix from Earth was still on its way. An astronaut saved them by hand and wrote: 'Our plants aren't looking too good. Would be a problem on Mars.'",
-  "On Mars it is worse. One message takes up to 22 minutes. Every 26 months, for about two weeks, Earth cannot send any command. And in 2018 a dust storm silenced the Opportunity rover forever. So the greenhouse must notice by itself.",
-  "So we asked: what if the greenhouse could hear its plants? DEMO: play the thirsty tomato, then the empty pot. That was a plant asking for water.",
-  "Sapsonic listens, finds the clicks, names them, and speaks. We trained our program on the real recordings. DEMO: say the exact held-out accuracy. Then the live pot: dry soil, it asks for water; pour water, it says thank you. The ear and the click finder are our next build; we say that honestly.",
-  "Why not a camera? Zero light needed, one ear for a whole rack, and about 150 bytes a day for a weak Mars link.",
-  "ISRO sprouted cowpea seeds in orbit in January 2025; the next run is 30 to 45 days. On Earth, a farmer in Vellore waters when the plant asks. Plants have always been asking for help. Plants cry before they wilt. Now someone's listening. Thank you.",
+  "Good morning. We are team Sapsonic, Track 4. Sapsonic is a stethoscope for plants. Before we explain, one question.",
+  "How many of you have had a plant die at home? (wait) Your plant was crying for days. You just couldn't hear it. Tel Aviv University recorded it in 2023: 30 to 50 clicks an hour, as loud as talking, too high for our ears, and it starts before the plant looks dry.",
+  "In 2015, flowers on the Space Station got mould while the fix from Earth was still on its way. Scott Kelly saved them by hand: 'Would be a problem on Mars.' On Mars, one message takes up to 22 minutes; every 26 months there are two weeks with no commands; a dust storm silenced Opportunity forever. The greenhouse must notice by itself.",
+  "Sapsonic listens to the plant itself. The plant clicks, our ultrasonic ear hears it, the AI names it: thirsty, cut, or just noise. And it speaks up, in English, Tamil or Hindi.",
+  "DEMO. 1: play the real thirsty tomato, slowed 11 times. 2: dry pot, it asks for water. 3: pour water, it says thank you.",
+  "We train once on real recordings and listen every day. Say the exact held-out accuracy here. Green parts are built today; orange parts are our next build.",
+  "Others check the soil or watch the leaves. We ask the plant. It works in the dark, one device covers a rack, and it needs about 150 bytes a day.",
+  "Built with basic parts, honest about the rest. Next: the ultrasonic ear under 1,500 rupees, then tests on cut stems, cowpea, and a polyhouse row.",
+  "ISRO sprouted cowpea in orbit in four days. Those plants will need someone listening. On Earth, a farmer waters when the plant asks, in their own language, even without a screen.",
+  "Plants have always been asking for help. Plants cry before they wilt. Now someone's listening. Thank you.",
   "References.",
 ];
 

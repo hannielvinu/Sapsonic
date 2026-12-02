@@ -3,150 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sapsonic · Mars Greenhouse Console</title>
+<title>Sapsonic · Greenhouse Acoustic Monitor</title>
 <style>
-@font-face { font-family: Jakarta; font-weight: 700; src: url(fonts/plus-jakarta-sans-latin-700-normal.woff2); }
-@font-face { font-family: Jakarta; font-weight: 800; src: url(fonts/plus-jakarta-sans-latin-800-normal.woff2); }
 @font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2); }
 @font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2); }
 @font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
 @font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2); }
-:root { --bg:#0C0A09; --panel:#16120F; --panel2:#1E1915; --line:#2E2620; --ink:#F7F1EA; --mute:#A39889;
-        --mars:#F26B3A; --leaf:#4ADE80; --red:#F43F5E; --amber:#FBBF24; --sky:#60A5FA; }
-* { box-sizing: border-box; margin: 0; }
+:root {
+  --bg: #0A0C0F; --p1: #111418; --p2: #161A1F; --p3: #1C2128; --ln: #232931; --ln2: #2D343E;
+  --tx: #E6E9ED; --t2: #9AA3AE; --t3: #636D79;
+  --ok: #3FB950; --warn: #D29922; --crit: #F85149; --info: #58A6FF; --acc: #E8743B;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { background: var(--bg); color: var(--ink); font: 500 clamp(12px, 1.05vw, 18px)/1.35 Inter, system-ui, sans-serif;
-       display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
-body.storm { background: #1a0d05; }
-body.storm::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, rgba(242,107,58,.22), rgba(60,25,8,.35)); }
-.h { font-family: Jakarta, sans-serif; font-weight: 800; letter-spacing: -.02em; }
-header { display: flex; align-items: center; gap: 2vw; padding: 1.2vh 2vw; border-bottom: 1px solid var(--line); }
-.brand { font: 800 clamp(20px, 2.1vw, 38px) Jakarta; letter-spacing: -.02em; }
-.brand span { color: var(--mars); }
-.sub { color: var(--mute); font-size: .9em; }
-.pill { display: inline-flex; align-items: center; gap: .5em; padding: .45em .9em; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); font-weight: 600; white-space: nowrap; }
-.dot { width: .6em; height: .6em; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 10px var(--leaf); }
-.paused .dot { background: var(--mute); box-shadow: none; }
-#stormPill { display: none; background: #4a1d08; border-color: var(--mars); color: #FFD3BF; }
-body.storm #stormPill { display: inline-flex; }
-main { display: grid; grid-template-columns: 1.05fr 1.25fr .95fr; gap: 1.2vw; padding: 1.4vh 2vw; min-height: 0; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.4vh 1.1vw; min-height: 0; display: flex; flex-direction: column; }
-.ptitle { font: 700 .8em Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); display: flex; justify-content: space-between; align-items: center; margin-bottom: 1vh; }
-/* trays */
-.trays { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .9vw; flex: 1; min-height: 0; }
-.tray { position: relative; background: var(--panel2); border: 2px solid var(--line); border-radius: 16px; padding: 1.2vh .9vw; display: flex; flex-direction: column; transition: border-color .3s, background .3s; overflow: hidden; }
-.tray .name { font: 800 1.25em Jakarta; }
-.tray .kind { color: var(--mute); font-size: .85em; }
-.tray .state { margin-top: auto; font: 800 1.6em Jakarta; letter-spacing: -.01em; }
-.tray .meta { color: var(--mute); font-size: .82em; margin-top: .3vh; min-height: 2.4em; }
-.tray canvas { width: 100%; height: 4.2vh; margin-top: .6vh; }
-.tray button { margin-top: .8vh; display: none; }
-.tray.thirsty { border-color: var(--red); background: #2a0f15; } .tray.thirsty .state { color: var(--red); }
-.tray.thirsty button.water { display: block; }
-.tray.cut { border-color: var(--amber); background: #2a2008; } .tray.cut .state { color: var(--amber); }
-.tray.cut button.check { display: block; }
-.tray.ok .state { color: var(--leaf); }
-.tray .ring { position: absolute; right: .9vw; top: 1.2vh; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--mute); opacity: .35; }
-.tray .ring.hit { animation: hit .6s ease-out; }
-@keyframes hit { 0% { background: var(--mars); opacity: 1; box-shadow: 0 0 0 0 rgba(242,107,58,.7); } 100% { opacity: .35; box-shadow: 0 0 0 1.2em rgba(242,107,58,0); } }
-/* ear */
-.ear canvas { width: 100%; display: block; border-radius: 12px; background: #0A0807; }
-#wave { height: 21vh; } #spec { height: 24vh; margin-top: 1vh; }
-.legend { display: flex; justify-content: space-between; color: var(--mute); font-size: .8em; margin-top: .5vh; }
-.verdict { margin-top: 1.4vh; display: flex; align-items: center; gap: 1vw; padding: 1.2vh 1vw; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); }
-.verdict .big { white-space: nowrap; font: 800 2.3em Jakarta; letter-spacing: -.02em; }
-.verdict .conf { font: 700 1.1em Inter; color: var(--mute); }
-.bar { flex: 1; height: 1vh; background: #2a221c; border-radius: 1vh; overflow: hidden; } .bar i { display: block; height: 100%; width: 0; background: var(--leaf); transition: width .25s; }
-.stillpill { display: none; color: var(--leaf); font-weight: 700; } body.storm .stillpill { display: inline; }
-/* right */
-.cam { position: relative; height: 17vh; border-radius: 12px; overflow: hidden; background: #000; }
-.cam img { width: 100%; height: 100%; object-fit: cover; transition: filter 1.2s; }
-body.storm .cam img { filter: brightness(.04) saturate(0); }
-.cam .blind { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; font: 800 1.2em Jakarta; color: #fff; }
-body.storm .cam .blind { display: flex; }
-.cam .lab { position: absolute; left: .6vw; bottom: .5vh; font-size: .75em; color: #ddd; text-shadow: 0 1px 2px #000; }
-.kv { display: grid; grid-template-columns: 1fr auto; gap: .5vh .8vw; margin-top: 1.2vh; align-items: baseline; }
-.kv b { font: 800 1.35em Jakarta; text-align: right; }
-.kv .s { color: var(--mute); font-size: .85em; }
-.good { color: var(--leaf); } .bad { color: var(--mars); }
-#log { margin-top: 1.2vh; flex: 1; overflow: hidden; font: 500 .82em/1.5 Inter; color: var(--mute); border-top: 1px solid var(--line); padding-top: .8vh; }
-#log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#log .al { color: var(--ink); font-weight: 700; }
-#log .miss { color: var(--amber); }
-footer { display: flex; align-items: center; gap: .8vw; padding: 1.1vh 2vw 1.3vh; border-top: 1px solid var(--line); flex-wrap: wrap; }
-button, select { font: 700 1em Inter; color: var(--ink); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: .7em 1.1em; cursor: pointer; }
-button:hover, button:focus-visible, select:focus-visible { outline: 2px solid var(--mars); }
-button.primary { background: var(--mars); border-color: var(--mars); color: #1a0a03; }
-button.on { background: #4a1d08; border-color: var(--mars); color: #FFD3BF; }
-.note { margin-left: auto; color: var(--mute); font-size: .78em; max-width: 46vw; text-align: right; }
-#gate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(12,10,9,.94); z-index: 9; text-align: center; padding: 4vw; }
-#gate div { max-width: 900px; } #gate h2 { font: 800 2.2em Jakarta; margin-bottom: 1em; }
-#gate code { background: var(--panel2); padding: .2em .5em; border-radius: 6px; }
+body { background: var(--bg); color: var(--tx); font: 400 clamp(11px, .62vw + 3px, 15px)/1.4 Inter, system-ui, sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; -webkit-font-smoothing: antialiased; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.lbl { font-size: .72em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); }
+
+/* ---------- top bar ---------- */
+header { display: flex; align-items: stretch; height: 3.6em; border-bottom: 1px solid var(--ln); background: var(--p1); }
+.brand { display: flex; align-items: center; gap: .75em; padding: 0 1.4em; border-right: 1px solid var(--ln); }
+.mark { width: 1.7em; height: 1.7em; border-radius: 4px; background: var(--acc); display: grid; place-items: center; }
+.mark svg { width: 1.1em; height: 1.1em; }
+.brand b { font-weight: 700; letter-spacing: .04em; }
+.brand span { color: var(--t2); font-size: .92em; margin-left: .3em; }
+.cell { display: flex; flex-direction: column; justify-content: center; padding: 0 1.3em; border-right: 1px solid var(--ln); min-width: 0; }
+.cell .v { font-family: var(--mono); font-size: 1em; color: var(--tx); white-space: nowrap; }
+.cell.grow { flex: 1; border-right: 0; align-items: flex-end; }
+.led { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--t3); margin-right: .45em; vertical-align: .05em; }
+.led.ok { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.led.warn { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+#stormCell { display: none; } body.storm #stormCell { display: flex; } body.storm #stormCell .v { color: var(--warn); }
+
+/* ---------- layout ---------- */
+main { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.42fr) minmax(0, 1fr); gap: 1px; background: var(--ln); min-height: 0; }
+.col { background: var(--bg); display: flex; flex-direction: column; min-height: 0; }
+.ph { display: flex; align-items: center; justify-content: space-between; height: 2.6em; padding: 0 1.1em; border-bottom: 1px solid var(--ln); background: var(--p1); flex: none; }
+.ph .lbl { color: var(--t2); }
+.ph .aux { font-family: var(--mono); font-size: .8em; color: var(--t3); }
+.body { padding: 1em 1.1em; min-height: 0; flex: 1; display: flex; flex-direction: column; }
+
+/* ---------- trays ---------- */
+.trays { flex: 1; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: .7em; padding: 1em 1.1em; min-height: 0; }
+.tray { position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 1em;
+  background: var(--p1); border: 1px solid var(--ln); border-left: 3px solid var(--ok); border-radius: 4px; padding: .8em 1em; min-height: 0; transition: background .25s, border-color .25s; }
+.tray .id { display: flex; align-items: baseline; gap: .6em; }
+.tray .id b { font-family: var(--mono); font-weight: 600; font-size: 1.02em; }
+.tray .id span { color: var(--t2); font-size: .9em; }
+.tray .badge { justify-self: end; align-self: start; font: 600 .76em var(--mono); letter-spacing: .06em; padding: .3em .7em; border-radius: 3px; color: var(--ok); background: rgba(63,185,80,.1); border: 1px solid rgba(63,185,80,.35); }
+.tray canvas { grid-column: 1 / -1; width: 100%; height: 100%; min-height: 1.4em; margin: .5em 0 .4em; display: block; }
+.tray .meta { font-size: .82em; color: var(--t2); align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tray .meta .num { color: var(--tx); }
+.tray .act { display: none; }
+.tray .rx { position: absolute; top: 1.05em; right: 8.2em; width: .5em; height: .5em; border-radius: 50%; background: var(--ln2); }
+.tray .rx.hit { animation: rx .5s ease-out; }
+@keyframes rx { 0% { background: var(--info); box-shadow: 0 0 8px var(--info); } 100% { background: var(--ln2); box-shadow: none; } }
+.tray.thirsty { border-left-color: var(--crit); background: linear-gradient(90deg, rgba(248,81,73,.10), var(--p1) 65%); border-color: rgba(248,81,73,.35); }
+.tray.thirsty .badge { color: #fff; background: var(--crit); border-color: var(--crit); animation: blink 1.4s steps(1) infinite; }
+.tray.cut { border-left-color: var(--warn); background: linear-gradient(90deg, rgba(210,153,34,.10), var(--p1) 65%); border-color: rgba(210,153,34,.35); }
+.tray.cut .badge { color: #111; background: var(--warn); border-color: var(--warn); }
+.tray.thirsty .act.water, .tray.cut .act.check { display: inline-flex; }
+@keyframes blink { 50% { opacity: .55; } }
+
+/* ---------- acoustic channel ---------- */
+.scope { position: relative; background: #07090B; border: 1px solid var(--ln); border-radius: 4px; min-height: 0; }
+.scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scope .tag { position: absolute; left: .7em; top: .5em; font: 500 .74em var(--mono); color: var(--t3); }
+.scope .tag2 { left: auto; right: .7em; }
+#waveBox { flex: 1; } #specBox { flex: 1.15; margin-top: .7em; }
+.axis { display: flex; justify-content: space-between; font: .72em var(--mono); color: var(--t3); padding: .3em .1em 0; flex: none; }
+.cls { margin-top: .9em; border: 1px solid var(--ln); border-radius: 4px; background: var(--p1); display: grid; grid-template-columns: auto 1fr; flex: none; }
+.cls .out { padding: .9em 1.2em; border-right: 1px solid var(--ln); min-width: 13em; display: flex; flex-direction: column; justify-content: center; }
+#vText { font: 700 1.9em/1.1 Inter; letter-spacing: -.01em; margin-top: .2em; white-space: nowrap; }
+#vConf { font: .82em var(--mono); color: var(--t2); margin-top: .25em; }
+.probs { padding: .8em 1.2em; display: grid; gap: .55em; align-content: center; }
+.pr { display: grid; grid-template-columns: 6.5em 1fr 3.4em; align-items: center; gap: .8em; font-size: .85em; color: var(--t2); }
+.pr .tr { height: .5em; background: var(--p3); border-radius: 2px; overflow: hidden; }
+.pr .tr i { display: block; height: 100%; width: 0; transition: width .2s; }
+.pr .num { text-align: right; color: var(--tx); }
+
+/* ---------- right column ---------- */
+.cam { position: relative; aspect-ratio: 16 / 8.2; background: #000; border: 1px solid var(--ln); border-radius: 4px; overflow: hidden; flex: none; }
+.cam img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.05); transition: filter 1.5s; }
+.cam .osd { position: absolute; inset: 0; padding: .55em .7em; display: flex; flex-direction: column; justify-content: space-between; font: 500 .74em var(--mono); color: #E6E9ED; text-shadow: 0 1px 2px #000; pointer-events: none; }
+.cam .osd div { display: flex; justify-content: space-between; }
+.rec { color: var(--crit); }
+.cam .lost { position: absolute; inset: 0; display: none; place-items: center; text-align: center; font: 600 .9em/1.6 var(--mono); letter-spacing: .08em; color: var(--warn);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 4px); }
+body.storm .cam img { filter: brightness(.03) grayscale(1); }
+body.storm .cam .lost { display: grid; }
+body.storm .rec { color: var(--t3); }
+.stats { margin-top: .9em; border: 1px solid var(--ln); border-radius: 4px; background: var(--p1); flex: none; }
+.stat { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .55em .9em; border-top: 1px solid var(--ln); gap: 1em; }
+.stat:first-child { border-top: 0; }
+.stat span { color: var(--t2); font-size: .86em; }
+.stat small { display: block; color: var(--t3); font-size: .86em; margin-top: .05em; }
+.stat b { font: 600 1.12em var(--mono); }
+.g { color: var(--ok); } .r { color: var(--crit); }
+.logwrap { margin-top: .9em; flex: 1; min-height: 0; border: 1px solid var(--ln); border-radius: 4px; background: #07090B; display: flex; flex-direction: column; overflow: hidden; }
+.logwrap .ph { height: 2.2em; background: transparent; }
+#log { flex: 1; overflow: hidden; padding: .4em 0; font: .76em/1.6 var(--mono); }
+#log div { display: grid; grid-template-columns: 5.4em 1fr; padding: 0 .9em; color: var(--t2); white-space: nowrap; }
+#log div span:last-child { overflow: hidden; text-overflow: ellipsis; }
+#log .t { color: var(--t3); }
+#log .al { color: var(--tx); }
+#log .crit span:last-child { color: var(--crit); font-weight: 600; }
+#log .miss span:last-child { color: var(--warn); }
+
+/* ---------- control bar ---------- */
+footer { display: flex; align-items: center; gap: .6em; height: 3.8em; padding: 0 1.1em; border-top: 1px solid var(--ln); background: var(--p1); }
+button, select { font: 500 .9em Inter; color: var(--tx); background: var(--p3); border: 1px solid var(--ln2); border-radius: 4px; height: 2.4em; padding: 0 1em; cursor: pointer; display: inline-flex; align-items: center; gap: .55em; white-space: nowrap; }
+button:hover, select:hover { background: #222831; border-color: #3A424D; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+button.primary { background: var(--acc); border-color: var(--acc); color: #160A03; font-weight: 600; }
+button.primary:hover { background: #F0834C; }
+button.on { border-color: rgba(210,153,34,.6); color: var(--warn); }
+kbd { font: .8em var(--mono); color: var(--t3); border: 1px solid var(--ln2); border-radius: 3px; padding: 0 .35em; }
+button.primary kbd { color: #5a2a10; border-color: #b4572a; }
+.tray button { height: 2em; font-size: .8em; padding: 0 .8em; }
+.tray .act.water { background: var(--crit); border-color: var(--crit); color: #fff; font-weight: 600; }
+.tray .act.check { background: var(--warn); border-color: var(--warn); color: #111; font-weight: 600; }
+.sep { width: 1px; height: 1.8em; background: var(--ln2); margin: 0 .3em; }
+.note { margin-left: auto; color: var(--t3); font-size: .74em; line-height: 1.45; text-align: right; max-width: 52em; }
+#gate { position: fixed; inset: 0; display: none; place-items: center; background: rgba(10,12,15,.96); z-index: 9; }
+#gate div { max-width: 40em; border: 1px solid var(--ln2); background: var(--p1); border-radius: 6px; padding: 2em 2.2em; }
+#gate h2 { font: 600 1.3em Inter; margin-bottom: .7em; }
+#gate p { color: var(--t2); } #gate code { font-family: var(--mono); color: var(--tx); background: var(--p3); padding: .1em .4em; border-radius: 3px; }
 </style>
 </head>
 <body class="paused">
 <header>
-  <div><div class="brand">Sap<span>sonic</span></div><div class="sub">Mars Greenhouse Console</div></div>
-  <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Standby</span></span>
-  <span class="pill">Mission time <b id="clock" style="margin-left:.3em">T+00:00</b></span>
-  <span class="pill">Earth: <b style="margin-left:.3em">up to 22 min</b>&nbsp;one way</span>
-  <span class="pill" id="stormPill">🌪 Dust storm: no sunlight</span>
+  <div class="brand">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#160A03" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg></div>
+    <div><b>SAPSONIC</b><span>Greenhouse Acoustic Monitor</span></div>
+  </div>
+  <div class="cell"><span class="lbl">Habitat</span><span class="v">MARS-HAB 1 · BAY A</span></div>
+  <div class="cell"><span class="lbl">System</span><span class="v"><span class="led" id="sysLed"></span><span id="statusTxt">STANDBY</span></span></div>
+  <div class="cell"><span class="lbl">Mission time</span><span class="v" id="clock">T+00:00</span></div>
+  <div class="cell"><span class="lbl">Earth link</span><span class="v">≤ 22 min one-way</span></div>
+  <div class="cell" id="stormCell"><span class="lbl">Environment</span><span class="v">DUST STORM · NO SUNLIGHT</span></div>
+  <div class="cell grow"><span class="lbl">Active alerts</span><span class="v" id="alertCount">0</span></div>
 </header>
 
 <main>
-  <section class="panel">
-    <div class="ptitle"><span>Growing trays</span><span>clicks / last hour</span></div>
+  <section class="col">
+    <div class="ph"><span class="lbl">Growing trays</span><span class="aux">4 / 4 online</span></div>
     <div class="trays" id="trays"></div>
   </section>
 
-  <section class="panel ear">
-    <div class="ptitle"><span>The ear · last sound heard</span><span class="stillpill">● hearing in the dark</span></div>
-    <canvas id="wave"></canvas>
-    <div class="legend"><span>2 milliseconds of sound</span><span id="waveSrc">—</span></div>
-    <canvas id="spec"></canvas>
-    <div class="legend"><span><b style="color:var(--sky)">■</b> what human ears can hear (up to 20 kHz)</span><span>pitch → 250 kHz</span></div>
-    <div class="verdict">
-      <div><div class="sub">Sapsonic says</div><div class="big" id="vText">—</div></div>
-      <div class="bar"><i id="vBar"></i></div>
-      <div class="conf" id="vConf">—</div>
+  <section class="col">
+    <div class="ph"><span class="lbl">Acoustic channel · last event</span><span class="aux" id="waveSrc">—</span></div>
+    <div class="body">
+      <div class="scope" id="waveBox"><canvas id="wave"></canvas><span class="tag">WAVEFORM</span><span class="tag tag2">500 kHz sampling</span></div>
+      <div class="axis"><span>0 ms</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0 ms</span></div>
+      <div class="scope" id="specBox"><canvas id="spec"></canvas><span class="tag">SPECTRUM</span><span class="tag tag2" style="color:var(--info)">▮ human hearing, 0–20 kHz</span></div>
+      <div class="axis"><span>0 kHz</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250 kHz</span></div>
+      <div class="cls">
+        <div class="out"><span class="lbl">Classifier output</span><div id="vText">—</div><div id="vConf">—</div></div>
+        <div class="probs">
+          <div class="pr"><span>Thirsty</span><span class="tr"><i id="pT" style="background:var(--crit)"></i></span><span class="num" id="nT">—</span></div>
+          <div class="pr"><span>Stem cut</span><span class="tr"><i id="pC" style="background:var(--warn)"></i></span><span class="num" id="nC">—</span></div>
+          <div class="pr"><span>Noise</span><span class="tr"><i id="pN" style="background:var(--t2)"></i></span><span class="num" id="nN">—</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="panel">
-    <div class="ptitle"><span>Camera vs ear</span></div>
-    <div class="cam"><img src="img/veggie_camera.jpg" alt="Camera view of the plant chamber"><div class="blind">NO LIGHT<br>camera is blind</div><div class="lab">Camera · plant chamber (NASA photo)</div></div>
-    <div class="kv">
-      <span>Crew alerted by Sapsonic</span><b id="kCrew" class="good">—</b>
-      <span class="s">If Earth had to spot it (22 min down + 22 min back)</span><b id="kEarth" class="bad">—</b>
-      <span>Data sent to Earth: Sapsonic</span><b id="kBytes" class="good">0 B</b>
-      <span class="s">Camera, 1 photo per tray per hour (200 KB each, assumed)</span><b id="kCam" class="bad">0 KB</b>
+  <section class="col">
+    <div class="ph"><span class="lbl">Camera vs acoustic</span><span class="aux">CAM-02</span></div>
+    <div class="body">
+      <div class="cam"><img src="img/veggie_camera.jpg" alt="Camera view of the plant chamber">
+        <div class="osd"><div><span>CAM-02 · BAY A</span><span class="rec">● REC</span></div><div><span>VISIBLE LIGHT</span><span>NASA image</span></div></div>
+        <div class="lost">NO SIGNAL<br>insufficient light</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>First alert by Sapsonic</span><b id="kCrew" class="g">—</b></div>
+        <div class="stat"><span>If Earth had to catch it<small>22 min down + 22 min back</small></span><b id="kEarth" class="r">—</b></div>
+        <div class="stat"><span>Sent to Earth · Sapsonic</span><b id="kBytes" class="g">0 B</b></div>
+        <div class="stat"><span>Sent to Earth · camera<small>1 photo / tray / hour, 200 KB assumed</small></span><b id="kCam" class="r">0 KB</b></div>
+      </div>
+      <div class="logwrap"><div class="ph"><span class="lbl">Event log</span><span class="aux">newest first</span></div><div id="log"></div></div>
     </div>
-    <div id="log"></div>
   </section>
 </main>
 
 <footer>
-  <button class="primary" id="go">▶ Start mission</button>
-  <button id="storm">🌪 Dust storm</button>
-  <button id="snd" class="on">🔊 Hear clicks: on</button>
-  <select id="lang" aria-label="Alert language"><option value="en">English</option><option value="ta">தமிழ் Tamil</option><option value="hi">हिंदी Hindi</option></select>
-  <button id="reset">↺ Reset</button>
-  <span class="note" id="note">Mission replay at 60× time-lapse: real plant recordings (Tel Aviv University, CC0) that our model never saw in training. Every verdict is our trained model's own answer, mistakes included. Clicks are played 11× slower so humans can hear them.</span>
+  <button class="primary" id="go">Start mission <kbd>Space</kbd></button>
+  <button id="storm">Dust storm <kbd>D</kbd></button>
+  <button id="snd" class="on">Click audio: on</button>
+  <select id="lang" aria-label="Alert voice language"><option value="en">Voice: English</option><option value="ta">Voice: தமிழ்</option><option value="hi">Voice: हिंदी</option></select>
+  <span class="sep"></span>
+  <button id="reset">Reset</button>
+  <span class="note">Replay at 60× (1 s = 1 min) of real plant recordings (Tel Aviv University, CC0) held out from training. Every verdict is our model's own output, errors included. Clicks are played 11× slower to be audible.</span>
 </footer>
 
-<div id="gate"><div><h2>One step first</h2><p>Run <code>python train_sapsonic.py PlantSounds.zip</code> once. It trains the model and writes <code>web/replay.json</code>: real plant sounds the model never saw, with its verdicts. This console never invents a sound.</p></div></div>
+<div id="gate"><div><h2>Replay data not found</h2><p>Run <code>python train_sapsonic.py PlantSounds.zip</code> once. It trains the model and writes <code>web/replay.json</code>: real plant sounds the model never saw, with its verdicts. This console never invents a sound.</p></div></div>
 
 <script>
 const $ = id => document.getElementById(id);
-const LABEL = { thirsty: 'THIRSTY', cut: 'STEM CUT', noise: 'Just noise' };
-const COLOR = { thirsty: getComputedStyle(document.documentElement).getPropertyValue('--red'), cut: '#FBBF24', noise: '#A39889' };
+const LABEL = { thirsty: 'THIRSTY', cut: 'STEM CUT', noise: 'NOISE' };
+const COLOR = { thirsty: '#F85149', cut: '#D29922', noise: '#9AA3AE' };
+const NAMEC = { ok: '#3FB950', thirsty: '#F85149', cut: '#D29922' };
 
 // ---- trays and their story (minutes of mission time; 1 real second = 1 minute) ----
 const TRAYS = [
-  { name: 'Tray 1', kind: 'Tomato', plan: [] },
-  { name: 'Tray 2', kind: 'Tomato', plan: [{ at: 8, pool: 'dry tomato', rate: [0.25, 0.75], ramp: 30 }] },
-  { name: 'Tray 3', kind: 'Tomato', plan: [{ at: 34, pool: 'dry tomato', rate: [0.3, 0.6], ramp: 20 }] },
-  { name: 'Tray 4', kind: 'Tomato', plan: [{ at: 56, pool: 'cut tomato', rate: [0.9, 0.35], ramp: 15 }] },
+  { name: 'A1', kind: 'Tomato', plan: [] },
+  { name: 'A2', kind: 'Tomato', plan: [{ at: 8, pool: 'dry tomato', rate: [0.25, 0.75], ramp: 30 }] },
+  { name: 'A3', kind: 'Tomato', plan: [{ at: 34, pool: 'dry tomato', rate: [0.3, 0.6], ramp: 20 }] },
+  { name: 'A4', kind: 'Tomato', plan: [{ at: 50, pool: 'cut tomato', rate: [0.9, 0.35], ramp: 15 }] },
 ];
 const NOISE_RATE = 0.12;            // background sounds per real second, per tray
 let PACK = null, pools = {}, t = 0, running = false, timer = null, trays = [], firstAlert = null, sent = 0, actx = null;
@@ -160,37 +226,40 @@ async function load() {
       for (let i = 0; i < b.length; i++) { let v = b.charCodeAt(i); if (v > 127) v -= 256; a[i] = v / 127; }
       c.x = a; (pools[c.folder] = pools[c.folder] || []).push(c);
     }
-    log(`Loaded ${PACK.n} real held-out sounds · model right on ${PACK.correct} of them`, 'al');
-  } catch (e) { $('gate').style.display = 'flex'; }
+  } catch (e) { $('gate').style.display = 'grid'; }
 }
 const pick = key => { const p = pools[key] || pools['dry tomato'] || []; return p.length ? p[Math.floor(Math.random() * p.length)] : null; };
 const noisePick = () => Math.random() < .5 ? (pick('empty pot') || pick('greenhouse noises')) : (pick('greenhouse noises') || pick('empty pot'));
 
 function buildTrays() {
   $('trays').innerHTML = '';
-  trays = TRAYS.map((T, i) => {
+  trays = TRAYS.map(T => {
     const el = document.createElement('div'); el.className = 'tray ok';
-    el.innerHTML = `<span class="ring"></span><div class="name">${T.name}</div><div class="kind">${T.kind}</div>
-      <canvas></canvas><div class="state">Healthy</div><div class="meta">Listening…</div>
-      <button class="water">💧 Water it</button><button class="check">✔ Checked</button>`;
+    el.innerHTML = `<div class="id"><b>TRAY ${T.name}</b><span>${T.kind}</span></div><span class="badge">NOMINAL</span><span class="rx"></span>
+      <canvas></canvas><div class="meta">Listening</div>
+      <div><button class="act water">Mark watered</button><button class="act check">Acknowledge</button></div>`;
     $('trays').appendChild(el);
-    const tr = { T, el, events: [], active: null, state: 'ok', resolved: false, since: null };
+    const tr = { T, el, events: [], state: 'ok', resolved: false };
     el.querySelector('.water').onclick = () => resolve(tr, 'fine');
     el.querySelector('.check').onclick = () => resolve(tr, 'fine');
     return tr;
   });
+  countAlerts();
 }
-
+function countAlerts() {
+  const n = trays.filter(x => x.state !== 'ok').length;
+  $('alertCount').textContent = n; $('alertCount').style.color = n ? 'var(--crit)' : '';
+}
 function resolve(tr, clip) {
-  tr.active = null; tr.resolved = true; tr.events = [];
-  setState(tr, 'ok', 'Healthy', 'Crew responded. Back to quiet.');
-  say(clip); log(`${tr.T.name}: crew responded`, 'al');
+  tr.resolved = true; tr.events = [];
+  setState(tr, 'ok', 'NOMINAL', 'Crew responded · back to quiet');
+  say(clip); log('Crew responded, alert cleared', 'al', tr.T.name); sparkline(tr);
 }
-
 function setState(tr, s, txt, meta) {
   tr.state = s; tr.el.className = 'tray ' + s;
-  tr.el.querySelector('.state').textContent = txt;
-  if (meta !== undefined) tr.el.querySelector('.meta').textContent = meta;
+  tr.el.querySelector('.badge').textContent = txt;
+  if (meta !== undefined) tr.el.querySelector('.meta').innerHTML = meta;
+  countAlerts();
 }
 
 // ---- audio ----
@@ -202,9 +271,7 @@ function playClick(x) {
   const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.start();
 }
 const speech = []; let speaking = false;
-function say(kind) {
-  speech.push(`audio/${kind}_${$('lang').value}.wav`); if (!speaking) nextSay();
-}
+function say(kind) { speech.push(`audio/${kind}_${$('lang').value}.wav`); if (!speaking) nextSay(); }
 function nextSay() {
   const src = speech.shift(); if (!src) { speaking = false; return; }
   speaking = true; const a = new Audio(src); a.onended = a.onerror = () => setTimeout(nextSay, 250); a.play().catch(() => nextSay());
@@ -212,50 +279,70 @@ function nextSay() {
 
 // ---- drawing (real samples, real spectrum computed here) ----
 function fit(cv) { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; return cv.getContext('2d'); }
+function grid(g, W, H, nx, ny) {
+  g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1;
+  for (let i = 1; i < nx; i++) { const x = Math.round(i * W / nx) + .5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let j = 1; j < ny; j++) { const y = Math.round(j * H / ny) + .5; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+}
 function drawWave(x, col) {
   const cv = $('wave'), g = fit(cv), W = cv.width, H = cv.height;
-  g.strokeStyle = '#2E2620'; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
-  g.strokeStyle = col; g.lineWidth = 2 * devicePixelRatio; g.beginPath();
-  for (let i = 0; i < x.length; i++) { const px = i / (x.length - 1) * W, py = H / 2 - x[i] * H * .45; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+  grid(g, W, H, 8, 4);
+  if (!x) return;
+  g.strokeStyle = col; g.lineWidth = 1.4 * devicePixelRatio; g.lineJoin = 'round'; g.beginPath();
+  for (let i = 0; i < x.length; i++) { const px = i / (x.length - 1) * W, py = H / 2 - x[i] * H * .42; i ? g.lineTo(px, py) : g.moveTo(px, py); }
   g.stroke();
 }
 function drawSpec(x, sr, col) {
+  const cv = $('spec'), g = fit(cv), W = cv.width, H = cv.height;
+  grid(g, W, H, 10, 4);
+  sr = sr || 500000; const nyq = sr / 2;
+  g.fillStyle = 'rgba(88,166,255,.10)'; g.fillRect(0, 0, (20000 / nyq) * W, H);
+  if (!x) return;
   const n = x.length, half = Math.floor(n / 2), mag = new Float32Array(half);
   for (let k = 1; k < half; k++) { let re = 0, im = 0; const w = 2 * Math.PI * k / n;
     for (let i = 0; i < n; i++) { const h = .5 - .5 * Math.cos(2 * Math.PI * i / (n - 1)); re += x[i] * h * Math.cos(w * i); im -= x[i] * h * Math.sin(w * i); }
     mag[k] = Math.hypot(re, im); }
-  const nyq = sr / 2, bars = 50, bw = nyq / bars, vals = new Float32Array(bars);
+  const bars = 100, bw = nyq / bars, vals = new Float32Array(bars);
   for (let k = 1; k < half; k++) { const f = k * sr / n, b = Math.min(bars - 1, Math.floor(f / bw)); vals[b] += mag[k] * mag[k]; }
   let mx = 0; for (const v of vals) mx = Math.max(mx, v);
-  const cv = $('spec'), g = fit(cv), W = cv.width, H = cv.height, bwp = W / bars;
-  g.fillStyle = 'rgba(96,165,250,.16)'; g.fillRect(0, 0, (20000 / nyq) * W, H);
-  for (let b = 0; b < bars; b++) { const v = Math.sqrt(vals[b] / (mx || 1)), h = v * H * .92;
-    g.fillStyle = (b + .5) * bw < 20000 ? '#60A5FA' : col; g.fillRect(b * bwp + 2, H - h, bwp - 4, h); }
+  const bwp = W / bars, pts = [];
+  for (let b = 0; b < bars; b++) pts.push([(b + .5) * bwp, H - Math.sqrt(vals[b] / (mx || 1)) * H * .86]);
+  const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, col + '66'); grad.addColorStop(1, col + '05');
+  g.beginPath(); g.moveTo(0, H); pts.forEach(p => g.lineTo(p[0], p[1])); g.lineTo(W, H); g.closePath(); g.fillStyle = grad; g.fill();
+  g.lineWidth = 1.4 * devicePixelRatio; g.lineJoin = 'round';
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.strokeStyle = col; g.stroke();
+  const hb = Math.floor(20000 / bw); g.beginPath(); for (let i = 0; i <= hb; i++) i ? g.lineTo(pts[i][0], pts[i][1]) : g.moveTo(pts[0][0], pts[0][1]);
+  g.strokeStyle = '#58A6FF'; g.stroke();
 }
 function sparkline(tr) {
-  const cv = tr.el.querySelector('canvas'), g = fit(cv), W = cv.width, H = cv.height, bins = 30, cnt = new Array(bins).fill(0);
-  for (const e of tr.events) { if (e.pred === 'noise') continue; const age = t - e.t; if (age < 60) cnt[bins - 1 - Math.floor(age / 2)]++; }
-  const mx = Math.max(3, ...cnt), bw = W / bins;
-  cnt.forEach((c, i) => { g.fillStyle = tr.state === 'thirsty' ? '#F43F5E' : tr.state === 'cut' ? '#FBBF24' : '#4ADE80'; const h = c / mx * H; g.fillRect(i * bw + 1, H - h, bw - 2, h); });
+  const cv = tr.el.querySelector('canvas'), g = fit(cv), W = cv.width, H = cv.height, bins = 60, cnt = new Array(bins).fill(0);
+  for (const e of tr.events) { if (e.pred === 'noise') continue; const age = t - e.t; if (age >= 0 && age < 60) cnt[bins - 1 - Math.floor(age)]++; }
+  g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, H - .5); g.lineTo(W, H - .5); g.stroke();
+  const mx = Math.max(3, ...cnt), bw = W / bins; g.fillStyle = NAMEC[tr.state];
+  cnt.forEach((c, i) => { if (!c) return; const h = Math.max(2, c / mx * (H - 2)); g.fillRect(i * bw + 1, H - h, Math.max(1, bw - 2), h); });
 }
 
 // ---- log ----
 const fmt = m => `T+${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
-function log(msg, cls = '') { const d = document.createElement('div'); d.className = cls; d.textContent = (running || t ? fmt(t) + '  ' : '') + msg; $('log').prepend(d); while ($('log').children.length > 40) $('log').lastChild.remove(); }
+function log(msg, cls = '', src = '') {
+  const d = document.createElement('div'); d.className = cls;
+  d.innerHTML = `<span class="t">${fmt(t)}</span><span></span>`; d.lastChild.textContent = (src ? src.padEnd(4, ' ') + ' ' : '') + msg;
+  $('log').prepend(d); while ($('log').children.length > 60) $('log').lastChild.remove();
+}
 
 // ---- one heard sound ----
-function hear(tr, clip, isNoise) {
-  const pred = clip.pred, conf = clip.p[pred] || 0, col = COLOR[pred] || '#4ADE80';
-  tr.events.push({ t, pred });
-  tr.events = tr.events.filter(e => t - e.t < 60);
-  const r = tr.el.querySelector('.ring'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit');
+function setProb(k, v) { $('p' + k).style.width = Math.round(v * 100) + '%'; $('n' + k).textContent = Math.round(v * 100) + '%'; }
+function hear(tr, clip) {
+  const pred = clip.pred, conf = clip.p[pred] || 0, col = COLOR[pred];
+  tr.events.push({ t, pred }); tr.events = tr.events.filter(e => t - e.t < 60);
+  const r = tr.el.querySelector('.rx'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit');
   drawWave(clip.x, col); drawSpec(clip.x, clip.sr, col);
-  $('waveSrc').textContent = `${tr.T.name} · real recording`;
+  $('waveSrc').textContent = `TRAY ${tr.T.name} · ${fmt(t)}`;
   $('vText').textContent = LABEL[pred]; $('vText').style.color = col;
-  $('vBar').style.width = Math.round(conf * 100) + '%'; $('vBar').style.background = col;
-  $('vConf').textContent = Math.round(conf * 100) + '% sure';
-  const truth = clip.truth, miss = truth !== pred;
-  log(`${tr.T.name}: heard a sound → ${LABEL[pred].toLowerCase()} (${Math.round(conf * 100)}%)${miss ? ' · model mistake: it was ' + LABEL[truth].toLowerCase() : ''}`, miss ? 'miss' : '');
+  $('vConf').textContent = `confidence ${Math.round(conf * 100)}%`;
+  setProb('T', clip.p.thirsty || 0); setProb('C', clip.p.cut || 0); setProb('N', clip.p.noise || 0);
+  const miss = clip.truth !== pred;
+  log(`${LABEL[pred].toLowerCase()} ${Math.round(conf * 100)}%${miss ? '  · model error, truth: ' + LABEL[clip.truth].toLowerCase() : ''}`, miss ? 'miss' : '', tr.T.name);
   if (pred !== 'noise') playClick(clip.x);
   decide(tr);
 }
@@ -265,61 +352,67 @@ function decide(tr) {
   const win = tr.events.filter(e => e.pred !== 'noise' && t - e.t < 30);
   const th = win.filter(e => e.pred === 'thirsty').length, cu = win.length - th;
   const plant = tr.events.filter(e => e.pred !== 'noise').length;
-  if (tr.state === 'ok') tr.el.querySelector('.meta').textContent = `${plant} plant clicks in the last hour`;
+  const meta = tr.el.querySelector('.meta');
+  if (tr.state === 'ok') meta.innerHTML = `<span class="num">${plant}</span> plant clicks / last hour`;
   if (tr.state === 'ok' && win.length >= 8 && th !== cu) {
-    if (th > cu) alert(tr, 'thirsty', 'THIRSTY', 'alert', `${th} of ${win.length} clicks say thirsty`);
-    else alert(tr, 'cut', 'STEM DAMAGED', 'cut', `${cu} of ${win.length} clicks say stem cut`);
+    if (th > cu) alert(tr, 'thirsty', 'THIRSTY', 'alert', th, win.length);
+    else alert(tr, 'cut', 'STEM DAMAGE', 'cut', cu, win.length);
   } else if (tr.state !== 'ok') {
     const k = tr.state === 'thirsty' ? th : cu;
-    tr.el.querySelector('.meta').textContent = `${k} of ${win.length} clicks say ${tr.state === 'thirsty' ? 'thirsty' : 'stem cut'}`;
+    meta.innerHTML = `vote <span class="num">${k}/${win.length}</span> ${tr.state === 'thirsty' ? 'thirsty' : 'stem cut'} · <span class="num">${plant}</span> clicks / hr`;
   }
   sparkline(tr);
 }
-function alert(tr, s, txt, clip, why) {
-  setState(tr, s, txt, why);
-  say(clip);
-  sent += 6;
-  log(`ALERT ${tr.T.name}: ${txt.toLowerCase()} (${why}) · crew told out loud`, 'al');
+function alert(tr, s, txt, clip, k, n) {
+  setState(tr, s, txt, `vote <span class="num">${k}/${n}</span> ${s === 'thirsty' ? 'thirsty' : 'stem cut'}`);
+  say(clip); sent += 6;
+  log(`ALERT ${txt} · vote ${k}/${n} · crew notified by voice`, 'al crit', tr.T.name);
   if (firstAlert === null) { firstAlert = t; $('kCrew').textContent = fmt(t); $('kEarth').textContent = fmt(t + 44); }
 }
 
 // ---- mission loop: 10 ticks per real second ----
 function tick() {
   const dt = .1; t += dt; $('clock').textContent = fmt(t);
+  const minute = Math.floor(t * 10) % 10 === 0;
   for (const tr of trays) {
-    if (Math.random() < NOISE_RATE * dt) { const c = noisePick(); if (c) hear(tr, c, true); }
+    if (Math.random() < NOISE_RATE * dt) { const c = noisePick(); if (c) hear(tr, c); }
     if (!tr.resolved) for (const p of tr.T.plan) {
       if (t < p.at) continue;
       const f = Math.min(1, (t - p.at) / p.ramp), rate = p.rate[0] + (p.rate[1] - p.rate[0]) * f;
       if (Math.random() < rate * dt) { const c = pick(p.pool); if (c) hear(tr, c); }
     }
-    if (Math.floor(t * 10) % 20 === 0) sparkline(tr);
+    if (minute) sparkline(tr);
   }
-  if (Math.floor(t * 10) % 10 === 0) {   // once per mission minute
-    const hrs = t / 60, cam = trays.length * 200 * Math.ceil(hrs);           // 1 photo per tray per started hour
-    $('kBytes').textContent = (sent + trays.length * 6 * Math.ceil(hrs)) + ' B'; // 6-byte status per tray per hour + alerts
+  if (minute) {
+    const hrs = Math.ceil(t / 60), cam = trays.length * 200 * hrs;          // 1 photo per tray per started hour
+    $('kBytes').textContent = (sent + trays.length * 6 * hrs) + ' B';       // 6-byte status per tray per hour + alerts
     $('kCam').textContent = cam >= 1024 ? (cam / 1024).toFixed(1) + ' MB' : cam + ' KB'; }
 }
+function setSys(txt, led) { $('statusTxt').textContent = txt; $('sysLed').className = 'led ' + led; }
+function loadedMsg() { if (PACK) log(`Replay pack loaded: ${PACK.n} held-out recordings, model correct on ${PACK.correct}`, 'al', 'SYS'); }
 function start() {
   if (!PACK) return; ctx();
   running = !running; document.body.classList.toggle('paused', !running);
-  $('go').textContent = running ? '⏸ Pause' : '▶ Resume'; $('statusTxt').textContent = running ? 'Listening' : 'Paused';
-  if (running) { timer = setInterval(tick, 100); if (t === 0) log('Mission started · 4 trays · ear listening', 'al'); } else clearInterval(timer);
+  $('go').innerHTML = (running ? 'Pause' : 'Resume') + ' <kbd>Space</kbd>';
+  setSys(running ? 'LISTENING' : 'PAUSED', running ? 'ok' : 'warn');
+  if (running) { timer = setInterval(tick, 100); if (t < .2) log('Mission started · 4 trays · acoustic channel armed', 'al', 'SYS'); } else clearInterval(timer);
 }
 function reset() {
   clearInterval(timer); running = false; t = 0; firstAlert = null; sent = 0; speech.length = 0;
-  document.body.classList.add('paused'); $('go').textContent = '▶ Start mission'; $('statusTxt').textContent = 'Standby';
+  document.body.classList.add('paused'); document.body.classList.remove('storm'); $('storm').classList.remove('on');
+  $('go').innerHTML = 'Start mission <kbd>Space</kbd>'; setSys('STANDBY', '');
   $('clock').textContent = 'T+00:00'; ['kCrew', 'kEarth'].forEach(k => $(k).textContent = '—'); $('kBytes').textContent = '0 B'; $('kCam').textContent = '0 KB';
-  $('log').innerHTML = ''; $('vText').textContent = '—'; $('vConf').textContent = '—'; $('vBar').style.width = 0;
-  fit($('wave')); fit($('spec')); buildTrays();
-  if (PACK) log(`Loaded ${PACK.n} real held-out sounds · model right on ${PACK.correct} of them`, 'al');
+  $('log').innerHTML = ''; $('vText').textContent = '—'; $('vText').style.color = ''; $('vConf').textContent = 'waiting for first event'; $('waveSrc').textContent = '—';
+  ['T', 'C', 'N'].forEach(k => { $('p' + k).style.width = 0; $('n' + k).textContent = '—'; });
+  drawWave(null); drawSpec(null); buildTrays(); trays.forEach(sparkline); loadedMsg();
 }
 $('go').onclick = start; $('reset').onclick = reset;
 $('storm').onclick = () => { const on = document.body.classList.toggle('storm'); $('storm').classList.toggle('on', on);
-  log(on ? 'Dust storm: sunlight gone, camera blind. Sapsonic keeps listening.' : 'Dust storm over', 'al'); };
-$('snd').onclick = () => { const on = $('snd').classList.toggle('on'); $('snd').textContent = on ? '🔊 Hear clicks: on' : '🔇 Hear clicks: off'; };
-document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); start(); } if (e.key === 'd') $('storm').click(); });
-buildTrays(); load();
+  log(on ? 'Dust storm · no sunlight · CAM-02 signal lost · acoustic channel unaffected' : 'Dust storm cleared · CAM-02 restored', 'al', 'ENV'); };
+$('snd').onclick = () => { const on = $('snd').classList.toggle('on'); $('snd').textContent = on ? 'Click audio: on' : 'Click audio: off'; };
+document.addEventListener('keydown', e => { if (e.target.tagName === 'SELECT') return; if (e.code === 'Space') { e.preventDefault(); start(); } if (e.key === 'd' || e.key === 'D') $('storm').click(); });
+addEventListener('resize', () => trays.forEach(sparkline));
+reset(); load().then(loadedMsg);
 </script>
 </body>
 </html>

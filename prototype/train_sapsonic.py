@@ -31,11 +31,21 @@ CLASSES = {
 }
 
 def label_for(path):
-    parts = [p.strip().lower() for p in re.split(r"[\\/]", path)]
-    for p in parts:
-        for k, v in CLASSES.items():
-            if p == k or p.replace("_", " ") == k:
-                return k, v
+    """Match a dataset folder name, forgiving case, '_' / '-', word order and plural (e.g. 'Tomato_Dry')."""
+    for part in reversed(re.split(r"[\\/]", path)[:-1] + [os.path.splitext(os.path.basename(path))[0]]):
+        w = set(re.sub(r"[^a-z]+", " ", part.lower()).split())
+        plant = "tomato" if "tomato" in w else "tobacco" if "tobacco" in w else None
+        if plant and (w & {"dry", "drought", "dried", "thirsty"}):
+            k = "dry " + plant
+        elif plant and (w & {"cut", "cutting", "severed"}):
+            k = "cut " + plant
+        elif "empty" in w:
+            k = "empty pot"
+        elif "greenhouse" in w or w & {"noise", "noises"}:
+            k = "greenhouse noises"
+        else:
+            continue
+        return k, CLASSES[k]
     return None, None
 
 def read_wav(buf):
@@ -47,25 +57,44 @@ def read_wav(buf):
         x = x / 32768.0
     return sr, x
 
-def load(src):
-    items = []
-    if src.lower().endswith(".zip"):
-        z = zipfile.ZipFile(src)
-        for n in z.namelist():
-            if n.lower().endswith(".wav") and "__macosx" not in n.lower():
-                k, v = label_for(n)
-                if k:
+def _load_zip(z, prefix, items, seen):
+    for n in z.namelist():
+        low = n.lower()
+        if "__macosx" in low or n.endswith("/"):
+            continue
+        seen.append(prefix + n)
+        if low.endswith(".zip"):                       # zips inside the zip
+            _load_zip(zipfile.ZipFile(io.BytesIO(z.read(n))), prefix + n[:-4] + "/", items, seen)
+        elif low.endswith(".wav"):
+            k, v = label_for(prefix + n)
+            if k:
+                try:
                     sr, x = read_wav(io.BytesIO(z.read(n)))
-                    items.append((n, k, v, sr, x))
+                except Exception:
+                    continue
+                items.append((prefix + n, k, v, sr, x))
+
+def load(src):
+    items, seen = [], []
+    if src.lower().endswith(".zip"):
+        _load_zip(zipfile.ZipFile(src), "", items, seen)
     else:
         for root, _, files in os.walk(src):
             for f in files:
-                if f.lower().endswith(".wav"):
-                    p = os.path.join(root, f)
+                p = os.path.join(root, f)
+                seen.append(os.path.relpath(p, src))
+                if f.lower().endswith(".zip"):
+                    _load_zip(zipfile.ZipFile(p), os.path.relpath(p, src)[:-4] + "/", items, seen)
+                elif f.lower().endswith(".wav"):
                     k, v = label_for(os.path.relpath(p, src))
                     if k:
                         sr, x = read_wav(p)
                         items.append((p, k, v, sr, x))
+    if not items:
+        print("I could not match any files. First entries I saw:")
+        for n in seen[:25]:
+            print("   ", n)
+        print("Total entries:", len(seen))
     return items
 
 def features(x, sr):

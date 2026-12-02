@@ -131,26 +131,17 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
 <section class="slide" id="s5" style="background:var(--night);color:#fff">
   <div class="pad">
     <span class="chip g">Working software prototype · live on stage</span>
-    <div class="h" style="font-size:80px;margin-top:30px;">A Mars greenhouse that <span style="color:#4ADE80">hears its plants.</span></div>
-    <div style="display:grid;grid-template-columns:900px 1fr;gap:70px;margin-top:90px;align-items:start;">
-      <div style="background:#0C0A09;border-radius:26px;padding:26px;box-shadow:0 0 0 2px #2E2620;">
-        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px"><span style="font:800 32px Jakarta">Sap<span style="color:#F26B3A">sonic</span></span><span style="font:600 20px Inter;color:#A39889">Mars Greenhouse Console</span><span style="margin-left:auto;font:700 18px Inter;padding:8px 16px;border-radius:999px;background:#4a1d08;color:#FFD3BF;border:1px solid #F26B3A">Dust storm: no sunlight</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px">
-          <div style="border:3px solid #4ADE80;background:#1E1915;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 1</div><div style="font:500 20px Inter;color:#A39889">Tomato</div></div><div style="font:800 36px Jakarta;color:#4ADE80">Healthy</div></div>
-          <div style="border:3px solid #F43F5E;background:#2a0f15;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 2</div><div style="font:500 20px Inter;color:#A39889">Tomato</div></div><div style="font:800 36px Jakarta;color:#F43F5E">THIRSTY</div></div>
-          <div style="grid-row:span 2;border-radius:22px;background:#050403;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;border:2px solid #2E2620"><div style="font:800 34px/1.15 Jakarta">NO LIGHT<br>camera is blind</div><div style="font:700 22px Inter;color:#4ADE80">● Sapsonic still hearing</div></div>
-          <div style="border:3px solid #F43F5E;background:#2a0f15;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 3</div><div style="font:500 20px Inter;color:#A39889">Tobacco</div></div><div style="font:800 36px Jakarta;color:#F43F5E">THIRSTY</div></div>
-          <div style="border:3px solid #FBBF24;background:#2a2008;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px"><div><div style="font:800 30px Jakarta">Tray 4</div><div style="font:500 20px Inter;color:#A39889">Tomato</div></div><div style="font:800 36px Jakarta;color:#FBBF24">STEM CUT</div></div>
-        </div>
-      </div>
-      <div style="margin-top:-10px">
-        <div style="height:20px"></div><div class="step" data-n="1" data-t="Replay a real Mars day" data-d="Real plant recordings our AI never heard in training. 1 second = 1 minute"></div>
-        <div class="step" data-n="2" data-t="A tray gets thirsty → it speaks" data-d="The AI names each click. The crew hears “Your plant is thirsty” in English, Tamil or Hindi"></div>
-        <div class="step" data-n="3" data-t="Dust storm → camera blind" data-d="No light, no picture. Sapsonic keeps listening and still warns the crew"></div>
+    <div class="h" style="font-size:76px;margin-top:28px;">A Mars greenhouse that <span style="color:#4ADE80">hears its plants.</span></div>
+    <div style="display:grid;grid-template-columns:1080px 1fr;gap:60px;margin-top:48px;align-items:start;">
+      <img class="shot" src="assets/shots/console.png" style="width:100%;border-radius:14px;box-shadow:0 0 0 2px #2D343E, 0 40px 80px -30px #000">
+      <div>
+        <div class="step" data-n="1" data-t="Real Mars day, replayed" data-d="Real plant sounds our AI never heard in training"></div>
+        <div class="step" data-n="2" data-t="Tray thirsty → it speaks" data-d="English, Tamil or Hindi, out loud"></div>
+        <div class="step" data-n="3" data-t="Dust storm → camera blind" data-d="Sapsonic keeps hearing"></div>
       </div>
     </div>
   </div>
-  <div class="src" style="color:#9b948a">The states our console shows. Sound data: Tel Aviv University public dataset (CC0) [1][7]. Camera photo: NASA.</div>
+  <div class="src" style="color:#9b948a">Screen from our prototype running on the Tel Aviv University recordings (CC0) [1][7]. Camera tile: NASA photo.</div>
 </section>
 
 <!-- 6 ARCHITECTURE -->
@@ -178,6 +169,26 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
   <div class="pn">6</div>
 </section>
 
+<!-- 6b PROOF -->
+<section class="slide" id="s6b">
+  <div class="pad">
+    <span class="chip g">Proof, not promises</span>
+    <div class="h" style="font-size:76px;margin-top:30px;">Tested on 1,096 real sounds <span class="leaf">it had never heard.</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:64px;">
+      <div class="card" style="padding:44px 44px 40px"><div class="num leaf" style="font-size:150px">97%</div><div class="h7" style="font-size:36px;margin-top:22px">Plant or just noise?</div><div style="font:500 25px/1.4 Inter;color:var(--mute);margin-top:10px">Guessing gets 50%</div></div>
+      <div class="card" style="padding:44px 44px 40px"><div class="num mars" style="font-size:150px">77%</div><div class="h7" style="font-size:36px;margin-top:22px">Thirsty, cut or noise?</div><div style="font:500 25px/1.4 Inter;color:var(--mute);margin-top:10px">Guessing gets 33%</div></div>
+      <div class="card" style="padding:44px 44px 40px"><div class="num" style="font-size:150px">5,477</div><div class="h7" style="font-size:36px;margin-top:22px">Real recordings</div><div style="font:500 25px/1.4 Inter;color:var(--mute);margin-top:10px">Tomato, tobacco, empty pots, greenhouse noise</div></div>
+    </div>
+    <div style="margin-top:44px;display:flex;gap:44px;font:500 26px Inter;color:var(--ink2)">
+      <span><b class="leaf">✓</b> Same score in 5-fold cross-check</span>
+      <span><b class="mars">!</b> Weak spot: thirsty vs cut tobacco</span>
+      <span><b class="mars">!</b> Live plants: our next test</span>
+    </div>
+  </div>
+  <div class="src">Random forest on Tel Aviv University's open recordings [1][7]. Balanced accuracy on a held-out 20% test set.</div>
+  <div class="pn">7</div>
+</section>
+
 <!-- 7 USP -->
 <section class="slide" id="s7">
   <div class="pad">
@@ -192,7 +203,7 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
       <tr><td>Fits a weak Mars link</td><td class="m">–</td><td class="y">✓</td><td class="n">MBs a day</td><td class="us y">~150 bytes</td></tr>
     </table>
   </div>
-  <div class="pn">7</div>
+  <div class="pn">8</div>
 </section>
 
 <!-- 8 FEASIBILITY -->
@@ -209,7 +220,7 @@ table.cmp tr:last-child td.us { border-radius: 0 0 22px 22px; }
         data-l="Cut-stem test: plants click right away|Cowpea, the crop ISRO grew in orbit|A polyhouse row at VIT|Report misses honestly, not just wins"></div>
     </div>
   </div>
-  <div class="pn">8</div>
+  <div class="pn">9</div>
 </section>
 
 <!-- 9 IMPACT -->

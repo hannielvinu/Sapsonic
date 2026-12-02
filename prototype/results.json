@@ -1,0 +1,149 @@
+{
+  "dataset": "Khait et al. 2023 (Cell), Dryad doi:10.5061/dryad.jwstqjqf7, CC0",
+  "files_per_folder": {
+    "cut tobacco": 506,
+    "dry tobacco": 275,
+    "cut tomato": 660,
+    "dry tomato": 1622,
+    "empty pot": 1036,
+    "greenhouse noises": 1378
+  },
+  "sample_rate_hz": {
+    "500000": 5477
+  },
+  "features": 24,
+  "model": "Random forest, 400 trees, balanced classes",
+  "tasks": [
+    {
+      "task": "Thirsty plant vs cut plant vs background noise",
+      "classes": [
+        "thirsty",
+        "cut",
+        "noise"
+      ],
+      "n_total": 5477,
+      "n_test": 1096,
+      "test_accuracy": 81.0,
+      "test_balanced_accuracy": 77.1,
+      "cv5_balanced_accuracy": 77.4,
+      "chance_balanced_accuracy": 33.3,
+      "majority_guess_accuracy": 44.1,
+      "confusion_test": [
+        [
+          269,
+          107,
+          4
+        ],
+        [
+          74,
+          145,
+          14
+        ],
+        [
+          8,
+          1,
+          474
+        ]
+      ]
+    },
+    {
+      "task": "Plant sound vs background noise",
+      "classes": [
+        "plant",
+        "noise"
+      ],
+      "n_total": 5477,
+      "n_test": 1096,
+      "test_accuracy": 96.9,
+      "test_balanced_accuracy": 97.0,
+      "cv5_balanced_accuracy": 97.2,
+      "chance_balanced_accuracy": 50.0,
+      "majority_guess_accuracy": 55.9,
+      "confusion_test": [
+        [
+          591,
+          22
+        ],
+        [
+          12,
+          471
+        ]
+      ]
+    },
+    {
+      "task": "Thirsty vs cut (plant sounds only)",
+      "classes": [
+        "thirsty",
+        "cut"
+      ],
+      "n_total": 3063,
+      "n_test": 613,
+      "test_accuracy": 72.1,
+      "test_balanced_accuracy": 71.0,
+      "cv5_balanced_accuracy": 70.1,
+      "chance_balanced_accuracy": 50.0,
+      "majority_guess_accuracy": 62.0,
+      "confusion_test": [
+        [
+          287,
+          93
+        ],
+        [
+          78,
+          155
+        ]
+      ]
+    },
+    {
+      "task": "Which plant: tomato vs tobacco",
+      "classes": [
+        "tomato",
+        "tobacco"
+      ],
+      "n_total": 3063,
+      "n_test": 613,
+      "test_accuracy": 76.7,
+      "test_balanced_accuracy": 66.6,
+      "cv5_balanced_accuracy": 64.5,
+      "chance_balanced_accuracy": 50.0,
+      "majority_guess_accuracy": 74.6,
+      "confusion_test": [
+        [
+          398,
+          59
+        ],
+        [
+          84,
+          72
+        ]
+      ]
+    }
+  ],
+  "audio": {
+    "thirsty_tomato": {
+      "clicks": 12,
+      "slowed_by": 11.3,
+      "seconds": 5.92
+    },
+    "cut_tomato": {
+      "clicks": 12,
+      "slowed_by": 11.3,
+      "seconds": 5.92
+    },
+    "thirsty_tobacco": {
+      "clicks": 12,
+      "slowed_by": 11.3,
+      "seconds": 5.92
+    },
+    "empty_pot": {
+      "clicks": 6,
+      "slowed_by": 11.3,
+      "seconds": 3.09
+    }
+  },
+  "limits": [
+    "Clips are not grouped by plant in the public files, so sounds from the same plant can sit in both train and test; real-world accuracy can be lower.",
+    "Only tomato and tobacco, recorded in an acoustic box and a greenhouse; Indian crops (e.g. cowpea) are untested.",
+    "Lab microphones; our low-cost ear is the next build, not tested yet."
+  ]
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapsonic</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b1f17; --card:#12301f; --ink:#f2fbf5; --soft:#a9d8bb; --green:#3ddc84; --red:#ff5a5f; --amber:#ffc845; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; font-size:18px; }
+  header { padding:28px 20px 8px; max-width:1100px; margin:auto; }
+  h1 { font-family:Poppins,sans-serif; font-weight:800; font-size:clamp(36px,6vw,64px); margin:0; letter-spacing:-1px; }
+  h1 span { color:var(--green); }
+  .tag { color:var(--soft); font-size:clamp(18px,2.4vw,26px); margin:6px 0 0; }
+  main { max-width:1100px; margin:auto; padding:0 20px 40px; display:grid; gap:20px; }
+  section { background:var(--card); border-radius:20px; padding:22px; }
+  h2 { font-family:Poppins,sans-serif; font-weight:600; margin:0 0 14px; font-size:26px; }
+  h2 small { color:var(--soft); font-family:Inter; font-weight:400; font-size:16px; display:block; margin-top:4px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; }
+  button { font:600 20px Inter,sans-serif; border:0; border-radius:14px; padding:16px 20px; cursor:pointer; background:#1f4a32; color:var(--ink); }
+  button:hover, button:focus-visible { outline:3px solid var(--green); }
+  button.on { background:var(--green); color:#062012; }
+  canvas { width:100%; height:160px; background:#071510; border-radius:14px; margin-top:14px; display:block; }
+  .clicks { font:800 48px Poppins,sans-serif; color:var(--green); }
+  .big { font:800 clamp(48px,9vw,96px) Poppins,sans-serif; line-height:1; color:var(--green); }
+  .muted { color:var(--soft); }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; align-items:center; }
+  img { max-width:100%; border-radius:12px; background:white; }
+  .status { font:800 clamp(32px,6vw,60px) Poppins,sans-serif; padding:18px; border-radius:16px; text-align:center; background:#1f4a32; }
+  .status.thirsty { background:var(--red); animation:pulse 1.2s infinite; }
+  .status.fine { background:var(--green); color:#062012; }
+  @keyframes pulse { 50% { filter:brightness(1.25); } }
+  .gauge { height:26px; background:#071510; border-radius:13px; overflow:hidden; margin:12px 0; }
+  .gauge div { height:100%; width:0; background:linear-gradient(90deg,var(--red),var(--amber),var(--green)); transition:width .4s; }
+  select { font:600 18px Inter; padding:12px; border-radius:12px; }
+  .leaf { display:inline-block; transition:transform .08s; }
+  .leaf.hit { transform:scale(1.5) rotate(-12deg); }
+  footer { color:var(--soft); font-size:14px; max-width:1100px; margin:auto; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sap<span>sonic</span></h1>
+  <p class="tag">Plants cry before they wilt. Now someone's listening.</p>
+</header>
+<main>
+  <section aria-labelledby="h-listen">
+    <h2 id="h-listen">1. Hear a real plant
+      <small>Real recordings of tomato plants (Tel Aviv University, 2023). Too high for human ears, so we play them 11× slower.</small></h2>
+    <div class="row">
+      <button data-snd="thirsty_tomato">💧 Thirsty tomato</button>
+      <button data-snd="cut_tomato">✂️ Cut stem</button>
+      <button data-snd="thirsty_tobacco">🌿 Thirsty tobacco</button>
+      <button data-snd="empty_pot">🪴 Empty pot (no plant)</button>
+    </div>
+    <canvas id="scope" aria-label="Sound wave of the clip"></canvas>
+    <p>Clicks heard: <span class="clicks" id="count">0</span> <span class="leaf" id="leaf" aria-hidden="true">🍃</span></p>
+  </section>
+
+  <section aria-labelledby="h-model">
+    <h2 id="h-model">2. The program that learned the sounds
+      <small id="model-sub">Run train_sapsonic.py once to fill this in.</small></h2>
+    <div class="grid2">
+      <div>
+        <div class="big" id="acc">–</div>
+        <p id="acc-txt" class="muted"></p>
+        <div id="tasks"></div>
+      </div>
+      <img id="cm" src="confusion.png" alt="Confusion matrix on held-out test sounds" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <section aria-labelledby="h-live">
+    <h2 id="h-live">3. Live plant
+      <small>Arduino + soil probe in a real pot. Dry soil → the plant asks for water, out loud.</small></h2>
+    <div class="row">
+      <button id="connect">🔌 Connect plant</button>
+      <select id="lang" aria-label="Alert language">
+        <option value="en">English</option><option value="ta">தமிழ் Tamil</option><option value="hi">हिंदी Hindi</option>
+      </select>
+      <button id="test">🔊 Test voice</button>
+    </div>
+    <div class="gauge" aria-hidden="true"><div id="bar"></div></div>
+    <p class="muted">Soil moisture: <b id="pct">–</b> <span id="raw"></span></p>
+    <div class="status" id="status" role="status" aria-live="assertive">Not connected</div>
+  </section>
+
+  <section aria-labelledby="h-mars">
+    <h2 id="h-mars">4. Why listening wins on Mars</h2>
+    <div class="grid2">
+      <div><div class="big">0</div><p>light needed. Works through a dust storm and the two-week lunar night.</p></div>
+      <div><div class="big">1</div><p>ear for a whole rack. A camera needs a clear view of every plant.</p></div>
+      <div><div class="big">~150 B</div><p>a day to send click counts (24 hours × 3 kinds × 2 bytes), vs megabytes for hourly photos.</p></div>
+    </div>
+  </section>
+</main>
+<footer>Sound data: Khait et al., "Sounds emitted by plants under stress are airborne and informative", Cell 2023; dataset doi:10.5061/dryad.jwstqjqf7 (CC0). Voices: generated audio clips.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let actx, analyser, srcNode, raf, lastHit = 0, count = 0;
+
+function draw() {
+  const c = $('scope'), g = c.getContext('2d');
+  c.width = c.clientWidth * devicePixelRatio; c.height = c.clientHeight * devicePixelRatio;
+  const buf = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(buf);
+  g.fillStyle = '#071510'; g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#3ddc84'; g.lineWidth = 2 * devicePixelRatio; g.beginPath();
+  let peak = 0;
+  for (let i = 0; i < buf.length; i++) {
+    const x = i / buf.length * c.width, y = (0.5 - buf[i] * 0.48) * c.height;
+    i ? g.lineTo(x, y) : g.moveTo(x, y); peak = Math.max(peak, Math.abs(buf[i]));
+  }
+  g.stroke();
+  const now = performance.now();
+  if (peak > 0.25 && now - lastHit > 200) {             // a click arrived
+    lastHit = now; $('count').textContent = ++count;
+    $('leaf').classList.add('hit'); setTimeout(() => $('leaf').classList.remove('hit'), 120);
+  }
+  raf = requestAnimationFrame(draw);
+}
+
+async function play(name, btn) {
+  actx = actx || new AudioContext();
+  if (srcNode) try { srcNode.stop(); } catch (e) {}
+  const data = await (await fetch('audio/' + name + '.wav')).arrayBuffer();
+  const audio = await actx.decodeAudioData(data);
+  analyser = actx.createAnalyser(); analyser.fftSize = 2048;
+  srcNode = actx.createBufferSource(); srcNode.buffer = audio;
+  srcNode.connect(analyser); analyser.connect(actx.destination);
+  document.querySelectorAll('[data-snd]').forEach(b => b.classList.toggle('on', b === btn));
+  count = 0; $('count').textContent = 0;
+  cancelAnimationFrame(raf); draw(); srcNode.start();
+  srcNode.onended = () => { btn.classList.remove('on'); };
+}
+document.querySelectorAll('[data-snd]').forEach(b => b.onclick = () => play(b.dataset.snd, b));
+
+fetch('results.json').then(r => r.json()).then(r => {
+  const t = r.tasks[0];
+  $('acc').textContent = t.test_balanced_accuracy + '%';
+  $('acc-txt').textContent = `correct on ${t.n_test} sounds it never heard in training (thirsty / cut / noise). Guessing would get ${t.chance_balanced_accuracy}%.`;
+  $('model-sub').textContent = `Trained on ${t.n_total} real recorded sounds. ${r.model}.`;
+  $('tasks').innerHTML = r.tasks.slice(1).map(x => `<p>${x.task}: <b>${x.test_balanced_accuracy}%</b> <span class="muted">(guessing ${x.chance_balanced_accuracy}%)</span></p>`).join('');
+}).catch(() => {});
+
+// Live plant over Web Serial (Chrome / Edge, page served from localhost)
+const clip = (state) => 'audio/' + (state === 'THIRSTY' ? 'alert_' : 'fine_') + $('lang').value + '.wav';
+function say(state) {
+  const a = new Audio(clip(state));
+  a.onerror = () => { if (state !== 'THIRSTY') new Audio('audio/fine_en.wav').play(); };
+  a.play();
+}
+let state = null;
+function show(pct, raw, s) {
+  $('bar').style.width = pct + '%'; $('pct').textContent = pct + '%'; $('raw').textContent = '(raw ' + raw + ')';
+  const st = $('status');
+  st.className = 'status ' + (s === 'THIRSTY' ? 'thirsty' : 'fine');
+  st.textContent = s === 'THIRSTY' ? '💧 I am thirsty' : '🌱 I am fine';
+  if (state !== null && s !== state) say(s);
+  if (state === null && s === 'THIRSTY') say(s);
+  state = s;
+}
+$('connect').onclick = async () => {
+  if (!('serial' in navigator)) { $('status').textContent = 'Open in Chrome or Edge'; return; }
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 9600 });
+  $('connect').textContent = '✅ Plant connected'; $('status').textContent = 'Listening…';
+  const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+  let buf = '';
+  while (true) {
+    const { value, done } = await reader.read(); if (done) break;
+    buf += value; let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+      const p = line.split(',');
+      if (p[0] === 'M' && p.length === 4) show(+p[2], +p[1], p[3]);
+    }
+  }
+};
+$('test').onclick = () => say('THIRSTY');
+</script>
+</body>
+</html>

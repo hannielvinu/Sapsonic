@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sapsonic · Prep Guide</title>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(../prototype/web/fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../prototype/web/fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../prototype/web/fonts/inter-latin-700-normal.woff2); }
+@font-face { font-family: Jakarta; font-weight: 800; src: url(../prototype/web/fonts/plus-jakarta-sans-latin-800-normal.woff2); }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+:root { --ink: #17140F; --ink2: #4B4640; --mute: #857E75; --line: #E6DDD2; --mars: #D9532A; --leaf: #15803D; --soft: #FBF6F0; --red: #B91C1C; }
+* { box-sizing: border-box; }
+body { font: 400 10.4pt/1.55 Inter, sans-serif; color: var(--ink); margin: 0; }
+h1 { font: 800 30pt/1.05 Jakarta, sans-serif; letter-spacing: -.02em; margin: 0 0 6pt; }
+h2 { font: 800 16pt/1.2 Jakarta, sans-serif; letter-spacing: -.01em; margin: 22pt 0 8pt; padding-top: 10pt; border-top: 2px solid var(--ink); break-after: avoid; }
+h2 .n { color: var(--mars); margin-right: 6pt; }
+h3 { font: 700 11.5pt Inter; margin: 14pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; } li { margin-bottom: 3pt; }
+b { font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.6pt; break-inside: avoid; }
+th { text-align: left; font-weight: 700; background: var(--soft); border-bottom: 1.5px solid var(--ink); padding: 5pt 7pt; }
+td { border-bottom: 1px solid var(--line); padding: 5pt 7pt; vertical-align: top; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; background: #F3EEE8; padding: 0 3pt; border-radius: 2pt; }
+.box { border: 1.5px solid var(--line); border-radius: 6pt; padding: 9pt 12pt; margin: 8pt 0 10pt; background: var(--soft); break-inside: avoid; }
+.box.say { border-left: 4px solid var(--leaf); background: #F2FAF4; }
+.box.warn { border-left: 4px solid var(--mars); background: #FFF4EE; }
+.box .t { font-weight: 700; font-size: 9pt; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 3pt; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+.kick { font: 700 9pt Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--mars); }
+.tag { font: 400 14pt/1.4 Inter; color: var(--ink2); margin-top: 8pt; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0; }
+.stat { border: 1.5px solid var(--line); border-radius: 6pt; padding: 8pt 10pt; }
+.stat b { display: block; font: 800 22pt/1 Jakarta; }
+.stat span { font-size: 8.8pt; color: var(--ink2); }
+.toc { columns: 2; font-size: 10pt; } .toc div { margin-bottom: 3pt; }
+.mq { break-inside: avoid; border: 2.5px solid var(--ink); border-radius: 8pt; padding: 12pt 14pt; margin: 10pt 0; }
+.mq h3 { margin-top: 0; font-size: 13pt; }
+.mq .q { font-style: italic; color: var(--ink2); margin-bottom: 6pt; }
+.step { display: grid; grid-template-columns: 22pt 1fr; gap: 6pt; margin-bottom: 6pt; break-inside: avoid; }
+.step .k { width: 18pt; height: 18pt; border-radius: 50%; background: var(--ink); color: #fff; font: 700 9pt Inter; display: grid; place-items: center; margin-top: 1pt; }
+.pb { break-before: page; }
+.flow { display: flex; align-items: stretch; gap: 4pt; margin: 8pt 0 10pt; font-size: 8.8pt; }
+.flow div { flex: 1; border: 1.5px solid var(--line); border-radius: 5pt; padding: 6pt; background: #fff; }
+.flow div b { display: block; font-size: 9.4pt; margin-bottom: 2pt; }
+.flow i { align-self: center; font-style: normal; color: var(--mars); font-weight: 700; }
+.ok { color: var(--leaf); font-weight: 700; } .no { color: var(--red); font-weight: 700; }
+img.fig { width: 100%; border-radius: 4pt; border: 1px solid var(--line); margin: 4pt 0 2pt; }
+.cap { font-size: 8.6pt; color: var(--mute); margin-bottom: 10pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="kick">VIT Soil-Thon 2026 · Track 4 · Remote Monitoring of Plant Growth</div>
+    <h1 style="font-size:48pt;margin-top:18pt">Sapsonic</h1>
+    <div class="tag">Plants cry before they wilt. Now someone's listening.</div>
+    <div class="tag" style="font-size:11pt;margin-top:14pt">Prep guide for the team: the whole project end to end, honest numbers, the hard questions, and two master answers that cover every attack.</div>
+  </div>
+  <div>
+    <div class="stats">
+      <div class="stat"><b>97%</b><span>plant sound vs noise, on unseen recordings (guessing: 50%)</span></div>
+      <div class="stat"><b>77%</b><span>thirsty / cut / noise, on unseen recordings (guessing: 33%)</span></div>
+      <div class="stat"><b>5,477</b><span>real plant and noise recordings used</span></div>
+      <div class="stat"><b>1,096</b><span>recordings held back for the test</span></div>
+    </div>
+    <h3>Contents</h3>
+    <div class="toc">
+      <div>1. The story in 30 seconds</div><div>2. The problem</div><div>3. The science (what is proven)</div>
+      <div>4. Our solution: built vs next</div><div>5. How it is made, end to end</div><div>6. Tech stack</div>
+      <div>7. The numbers and what they mean</div><div>8. What we can and cannot claim</div><div>9. Existing solutions</div>
+      <div>10. Why big companies have not done it</div><div>11. Who would use it (and who would not)</div><div>12. Feasibility and cost</div>
+      <div>13. Impact</div><div>14. Business options</div><div>15. The two master questions</div>
+      <div>16. Rapid-fire Q&amp;A</div><div>17. Numbers to memorise</div><div>18. Demo checklist</div>
+    </div>
+  </div>
+</section>
+
+<h2><span class="n">1</span>The story in 30 seconds</h2>
+<p>Thirsty plants make tiny clicking sounds, too high for human ears. Tel Aviv University proved it in 2023 and published the recordings. On Mars, Earth is up to 22 minutes away by radio and dust storms block sunlight for weeks, so a greenhouse must notice trouble by itself, even in the dark. <b>Sapsonic is a stethoscope for plants:</b> it listens, our AI names the sound (thirsty, stem cut, or just noise), and it warns the crew out loud in English, Tamil or Hindi.</p>
+<div class="box say"><div class="t">One-line version</div>"Others check the soil or watch the leaves. We ask the plant."</div>
+
+<h2><span class="n">2</span>The problem</h2>
+<ul>
+<li><b>Plants show stress late.</b> By the time leaves droop, the plant has been stressed for some time. The Tel Aviv team found the sounds start before visible drying.</li>
+<li><b>On Mars, help is far away.</b> A message to Mars takes 3 to 22 minutes one way (NASA). For about two weeks every ~26 months (solar conjunction), mission teams stop sending commands (NASA JPL). In 2018 a dust storm cut the sunlight for NASA's Opportunity rover; it never woke up again.</li>
+<li><b>Cameras need light and bandwidth.</b> In a dust storm or the two-week lunar night, a camera sees nothing; photos are also heavy to send home over a weak link.</li>
+<li><b>It has happened in space already.</b> In December 2015 zinnias on the International Space Station got mould. Astronaut Scott Kelly nursed them back and wrote: "Our plants aren't looking too good. Would be a problem on Mars."</li>
+</ul>
+
+<h2><span class="n">3</span>The science (what is proven, by whom)</h2>
+<p><b>Khait et al., <i>Cell</i>, 2023</b> (Tel Aviv University). They recorded tomato and tobacco plants with ultrasonic microphones.</p>
+<ul>
+<li>Stressed plants emit airborne clicks, mostly in the <b>20–100 kHz</b> range (humans hear up to ~20 kHz).</li>
+<li>A thirsty plant makes about <b>30–50 clicks per hour</b>; unstressed plants are mostly quiet.</li>
+<li>The clicks are about as loud as normal conversation, at the right distance, and were picked up from more than a metre away.</li>
+<li>Clicks begin <b>before</b> visible dehydration and peak after about 5 days without water.</li>
+<li>Machine learning could tell thirsty from cut plants and from background noise. Corn, wheat, grape and cactus also click.</li>
+<li>They released the recordings openly (Dryad, licence CC0 = free for anyone). Tel Aviv University also holds a US patent on plant-sound monitoring (US 12,480,915).</li>
+</ul>
+<div class="box warn"><div class="t">Say it clearly</div>The discovery is theirs. Our work is the AI we trained ourselves on their data, the greenhouse console, the voice alerts, and the design for Mars and Indian farms.</div>
+
+<h2><span class="n">4</span>Our solution: what is built and what is next</h2>
+<table>
+<tr><th>Part</th><th>What it does</th><th>Status</th></tr>
+<tr><td>AI model</td><td>Takes a 2 ms sound clip and says thirsty, cut or noise, with a confidence</td><td class="ok">Built, tested</td></tr>
+<tr><td>Mars Greenhouse Console</td><td>4 trays, live waveform and spectrum, classifier output, voice alerts, dust-storm mode, event log</td><td class="ok">Built</td></tr>
+<tr><td>Voice alerts</td><td>"Your plant is thirsty" / "stem damaged" / "thank you" in English, Tamil, Hindi</td><td class="ok">Built</td></tr>
+<tr><td>Lab page</td><td>Hear single real clips slowed down; accuracy and confusion matrix</td><td class="ok">Built</td></tr>
+<tr><td>Soil-probe node (Arduino)</td><td>Optional second opinion, streams to the browser</td><td class="ok">Built, optional</td></tr>
+<tr><td>Ultrasonic ear</td><td>MEMS ultrasonic mic + amplifier near the plants</td><td class="no">Next build</td></tr>
+<tr><td>Click finder</td><td>Small board (e.g. Raspberry Pi Pico) that cuts each click out of the audio stream</td><td class="no">Next build</td></tr>
+<tr><td>Live-plant test</td><td>Cut-stem test, cowpea, a VIT polyhouse row</td><td class="no">Next</td></tr>
+</table>
+<p><b>Important:</b> the console is a <b>replay</b>. It plays real recordings from the test set (never seen in training) through our real trained model at 60× speed. It is not a live greenhouse, and the footer on screen says so.</p>
+
+<h2 class="pb"><span class="n">5</span>How it is made, end to end</h2>
+<div class="flow">
+  <div><b>1 · Dataset</b>5,477 real 2 ms clips, 500 kHz</div><i>→</i>
+  <div><b>2 · Features</b>24 numbers per clip: loudness, shape, pitch bands</div><i>→</i>
+  <div><b>3 · Model</b>Random forest, 400 trees</div><i>→</i>
+  <div><b>4 · Test</b>20% held out + 5-fold cross-check</div><i>→</i>
+  <div><b>5 · Replay pack</b>454 unseen clips + verdicts</div><i>→</i>
+  <div><b>6 · Console</b>Browser: trays, spectrum, voice</div>
+</div>
+
+<h3>Step 1 · Input: the dataset</h3>
+<p>"Recorded plant sounds" by Khait et al., Dryad, doi:10.5061/dryad.jwstqjqf7, licence CC0. Each file is a WAV clip <b>2 milliseconds long</b>, sampled <b>500,000 times per second</b> (1,000 samples), with the click in the middle. The download is a zip that contains <code>PlantSounds.zip</code>; our loader opens both layers.</p>
+<table>
+<tr><th>Folder</th><th>What was recorded</th><th>Clips</th><th>Our label</th></tr>
+<tr><td>Dry Tomato</td><td>Tomato plants not watered for 4–6 days (soil moisture below 5%), acoustic box</td><td>1,622</td><td>thirsty</td></tr>
+<tr><td>Dry Tobacco</td><td>Same, tobacco</td><td>275</td><td>thirsty</td></tr>
+<tr><td>Cut Tomato</td><td>Moist soil, stem cut close to the ground just before recording</td><td>660</td><td>cut</td></tr>
+<tr><td>Cut Tobacco</td><td>Same, tobacco</td><td>506</td><td>cut</td></tr>
+<tr><td>Empty Pot</td><td>Pots with soil and no plant</td><td>1,036</td><td>noise</td></tr>
+<tr><td>Greenhouse Noises</td><td>Background sounds in a real greenhouse</td><td>1,378</td><td>noise</td></tr>
+<tr><td colspan="2"><b>Total</b></td><td><b>5,477</b></td><td></td></tr>
+</table>
+
+<h3>Step 2 · Features: turning a sound into 24 numbers</h3>
+<p>For each clip we compute simple, explainable numbers (file <code>prototype/train_sapsonic.py</code>, function <code>features</code>):</p>
+<ul>
+<li><b>Loudness:</b> log RMS (average energy), log peak, crest factor (peak ÷ average).</li>
+<li><b>Shape:</b> zero-crossing rate, where the peak sits, how much the sound "rings" after the peak.</li>
+<li><b>Pitch:</b> spectral centroid (centre of pitch), spread, and the peak frequency in kHz.</li>
+<li><b>Pitch bands:</b> share of energy in 15 bands of 10 kHz each, from 10 to 160 kHz (via FFT, Hann window).</li>
+</ul>
+<p>Why not deep learning? 5,477 clips is small; a random forest on clear features trains in seconds on a laptop, is hard to over-fit badly, and we can explain every input to a judge.</p>
+
+<h3>Step 3 · Model</h3>
+<p><b>Random forest classifier</b> (scikit-learn), 400 decision trees, <code>class_weight="balanced"</code> so the smaller classes (e.g. dry tobacco, 275 clips) count as much as the big ones. Fixed random seed 7 so results repeat.</p>
+
+<h3>Step 4 · How we tested it (the "prove score" part)</h3>
+<ul>
+<li><b>Held-out test:</b> 20% of clips (1,096) were locked away before training, split so every class keeps its share (stratified). The model never saw them while learning.</li>
+<li><b>5-fold cross-validation:</b> we repeated training five times, each time testing on a different fifth. The scores matched the held-out test (77.4% vs 77.1%; 97.2% vs 97.0%), so the result is not luck of one split.</li>
+<li><b>Balanced accuracy:</b> the average of the per-class hit rates. It stops a model from looking good by always guessing the biggest class. Chance level = 1 ÷ number of classes.</li>
+<li>The script also writes a confusion matrix (<code>confusion.png</code>) and every number to <code>results.json</code>. Anyone can rerun it and get the same numbers.</li>
+</ul>
+
+<h3>Step 5 · Replay pack</h3>
+<p>After testing, the script exports up to 80 clips per folder <b>from the held-out test set only</b> (454 clips) into <code>web/replay.json</code>, each with the true label, the model's prediction and its three probabilities. The model got 340 of these 454 right; the console shows the misses too.</p>
+
+<h3>Step 6 · The console (what the judges see)</h3>
+<ul>
+<li><b>Time-lapse:</b> 1 real second = 1 mission minute. Tray A1 stays healthy; A2 and A3 start getting thirsty-tomato clips; A4 gets cut-tomato clips; every tray also hears empty-pot and greenhouse-noise clips.</li>
+<li><b>Each sound:</b> the real waveform is drawn; the browser computes its spectrum itself (DFT) and shades 0–20 kHz, the human-hearing band; the classifier panel shows the model's three probabilities.</li>
+<li><b>Decision rule:</b> one click can be wrong, so a tray only turns red when, in the last 30 mission minutes, at least 8 plant clicks were heard and a clear majority says the same thing. The tray shows the vote, e.g. "vote 15/19 thirsty".</li>
+<li><b>Voice:</b> plays a pre-recorded alert in the chosen language. "Mark watered" plays "thank you" and clears the alert.</li>
+<li><b>Hear the clicks:</b> a 500 kHz clip played back at 44.1 kHz becomes about 11× slower and lower, so humans can hear it.</li>
+<li><b>Camera vs ear:</b> the camera tile is a still NASA photo; in dust-storm mode it goes black ("no signal") while the ear keeps working. The panel compares "first alert by Sapsonic" with "if Earth had to catch it" (+22 min down, +22 min back), and bytes sent: about 6 bytes per tray per hour for Sapsonic vs an <i>assumed</i> 200 KB photo per tray per hour for a camera.</li>
+</ul>
+
+<h3>The voice: what we used</h3>
+<p>Alert lines were generated with <b>Google Gemini text-to-speech</b> (model <code>gemini-2.5-flash-preview-tts</code>, voice "Kore"), saved as WAV files, and checked by transcribing them back with <b>Whisper large-v3</b> (via Groq) to confirm the words were right. On stage nothing needs the internet; the files are played from the laptop.</p>
+
+<h3>"What is that NASA picture?"</h3>
+<p>It is a <b>still photograph, not a video</b>: NASA image iss045e168328, astronaut Kjell Lindgren with the <b>Veggie</b> plant-growth chamber on the International Space Station (2015), from the NASA Image and Video Library (public domain). We use it to stand for "the greenhouse camera". The deck also uses NASA photos PIA22486 (Curiosity's dusty selfie on Mars), iss046e017207 (the zinnia flower on the ISS) and PIA24542 (Perseverance). Pink light: Veggie uses red and blue LEDs, which plants use best.</p>
+
+<h2><span class="n">6</span>Tech stack</h2>
+<table>
+<tr><th>Layer</th><th>Tools</th><th>Why</th></tr>
+<tr><td>Data</td><td>Tel Aviv University recordings (Dryad, CC0)</td><td>Only open, labelled plant-sound dataset of this kind</td></tr>
+<tr><td>Training</td><td>Python 3.12, NumPy, SciPy (WAV reading), scikit-learn (random forest, cross-validation), Matplotlib (confusion matrix)</td><td>Standard, free, runs on any laptop in ~30 s</td></tr>
+<tr><td>Front end</td><td>HTML, CSS, JavaScript, Canvas (waveform, spectrum, charts), Web Audio API (click playback)</td><td>Runs in any browser, no install, works offline</td></tr>
+<tr><td>Voice</td><td>Gemini TTS (generated once), Whisper (checked)</td><td>Natural voice in 3 languages</td></tr>
+<tr><td>Serving</td><td><code>python -m http.server</code></td><td>Zero setup</td></tr>
+<tr><td>Optional hardware</td><td>Arduino + soil-moisture probe, Web Serial API</td><td>Second opinion, low cost</td></tr>
+<tr><td>Next hardware</td><td>Ultrasonic MEMS microphone + amplifier, Raspberry Pi Pico / Raspberry Pi</td><td>Same class of parts used in hobby bat detectors</td></tr>
+<tr><td>Deck</td><td>HTML slides → Playwright → PDF; pptxgenjs → PPTX</td><td>Exact fonts and layout</td></tr>
+</table>
+
+<h2><span class="n">7</span>The numbers and what they mean</h2>
+<table>
+<tr><th>Question the model answers</th><th>Held-out test</th><th>5-fold</th><th>Guessing</th></tr>
+<tr><td>Plant sound or just noise?</td><td><b>97.0%</b></td><td>97.2%</td><td>50%</td></tr>
+<tr><td>Thirsty, cut or noise?</td><td><b>77.1%</b></td><td>77.4%</td><td>33.3%</td></tr>
+<tr><td>Thirsty or cut (plant sounds only)?</td><td>71.0%</td><td>70.1%</td><td>50%</td></tr>
+<tr><td>Tomato or tobacco?</td><td>66.6%</td><td>64.5%</td><td>50%</td></tr>
+</table>
+<p><b>Per class (3-way test, 1,096 clips):</b> noise found 474 of 483 times (98%); thirsty 269 of 380 (71%); cut 145 of 233 (62%). The main confusion is thirsty vs cut, and it is worst for tobacco.</p>
+<p><b>Why the console alert is more reliable than one click:</b> a single click is right about 3 times in 4, but the tray decides on a vote of 8 or more clicks, and many independent votes are much more reliable than one. (We have not measured tray-level accuracy on live plants yet; do not quote a number for it.)</p>
+<img class="fig" src="../prototype/confusion.png" style="width:60%">
+<div class="cap">Confusion matrix from our own training run (held-out test set).</div>
+
+<h2><span class="n">8</span>What we can and cannot claim</h2>
+<table>
+<tr><th>We CAN say</th><th>We must NOT say</th></tr>
+<tr><td>Our model is right 97% of the time at telling plant sound from noise, on recordings it never saw</td><td>"97% accurate at detecting thirsty plants"</td></tr>
+<tr><td>77% on thirsty / cut / noise, where guessing is 33%</td><td>"Works in real fields" (not tested yet)</td></tr>
+<tr><td>Built and tested on 5,477 real recordings</td><td>"We discovered plant sounds"</td></tr>
+<tr><td>The console replays real recordings through our real model</td><td>"This is live from a greenhouse"</td></tr>
+<tr><td>Target cost of the ear under ₹1,500</td><td>"It costs ₹1,500" (not built yet)</td></tr>
+<tr><td>Sound works in darkness; it sends bytes, not photos</td><td>"Better than every existing system"</td></tr>
+</table>
+<div class="box warn"><div class="t">Field testing</div>None yet. Say it first, before they ask: "Everything you saw is tested on real recordings. Live plants are our next step: cut-stem test first, because cut plants click right away, then cowpea, then a polyhouse row."</div>
+
+<h2><span class="n">9</span>Existing solutions</h2>
+<table>
+<tr><th>Approach</th><th>Good at</th><th>Gap Sapsonic fills</th></tr>
+<tr><td>Checking by hand</td><td>Cheap, flexible</td><td>Needs a person, late, impossible when crew is busy or asleep</td></tr>
+<tr><td>Soil-moisture sensors</td><td>Cheap, mature, reliable for water</td><td>Measure one spot of soil, not the plant; blind to a cut or damaged stem</td></tr>
+<tr><td>Cameras and plant-imaging AI</td><td>Rich information, mature</td><td>Need light; see stress only after it shows; images are heavy to send</td></tr>
+<tr><td>Space plant chambers (e.g. NASA Veggie, Advanced Plant Habitat)</td><td>Controlled growth with sensors and cameras</td><td>Still rely on cameras and people; no acoustic channel that we know of</td></tr>
+<tr><td>Plant-acoustics research (Tel Aviv University; review by Vande Velde et al., 2025)</td><td>Proves the signal, surveys microphones</td><td>Research stage; not packaged as a cheap, speaking monitor for crews or farmers</td></tr>
+</table>
+<p>Position: <b>Sapsonic is not a replacement for soil sensors or cameras. It is a new, independent channel that hears the plant itself</b>, and it keeps working exactly when cameras fail.</p>
+
+<h2><span class="n">10</span>Why haven't Google, Microsoft or a big company done this? Are they mad?</h2>
+<p>No, they are not mad. Here is the honest picture:</p>
+<ol>
+<li><b>It is new.</b> The proof that plants make airborne, informative sounds was published in March 2023. Big companies usually move after a field matures; new science starts in labs and student projects.</li>
+<li><b>It is patented.</b> Tel Aviv University holds a US patent on plant-sound monitoring. A company would need a licence, which slows them down. (We are a student research prototype and credit them.)</li>
+<li><b>The hardware is unusual.</b> You need microphones that hear up to ~100 kHz and sampling at hundreds of kHz. Phones and smart speakers stop around 20 kHz, so none of their existing devices can hear it.</li>
+<li><b>The real world is noisy.</b> Fans, pumps, insects and rain make sound. Proving it works in a farm takes field trials, which is slow, unglamorous work.</li>
+<li><b>The first market is niche.</b> Space greenhouses and high-value polyhouses are small markets for a trillion-dollar company. That is exactly where small teams start.</li>
+</ol>
+<div class="box say"><div class="t">Say it like this</div>"Big companies didn't miss it; the science is only three years old, it's patented, and their devices can't even hear above 20 kilohertz. That is exactly the gap where a student prototype belongs: first to try it, first to learn."</div>
+<p>(We do not know of a product in India that does this today. If a judge names one, say: "Thank you, we'll study it. Our angle is the Mars greenhouse and a speaking, local-language alert.")</p>
+
+<h2><span class="n">11</span>Who would use it, and who would not</h2>
+<table>
+<tr><th>User</th><th>Why they would</th></tr>
+<tr><td>Space greenhouses (ISRO, NASA, future Moon/Mars bases)</td><td>No daylight in storms or lunar night, tiny bandwidth, crew time is precious, Earth is minutes away</td></tr>
+<tr><td>Polyhouse and vertical-farm owners</td><td>One ear covers a row; warns before visible damage; works at night</td></tr>
+<tr><td>Plant scientists and agri universities</td><td>A cheap tool to study plant stress continuously</td></tr>
+<tr><td>Blind or elderly growers</td><td>It talks; no screen needed</td></tr>
+</table>
+<div class="box"><div class="t">"I won't use this. Not needed."</div>"Fair. For one balcony plant, a soil sensor or your own eyes are enough, and we would tell you that. Sapsonic matters where eyes and cameras can't help: many plants, at night, in a dust storm, or 225 million kilometres from the nearest expert. And it is the only one that hears the plant itself, including a cut stem that a soil sensor never notices."</div>
+
+<h2><span class="n">12</span>Feasibility and cost</h2>
+<ul>
+<li><b>Software:</b> working today, runs offline on any laptop; training takes ~30 seconds.</li>
+<li><b>Ear (next build):</b> ultrasonic MEMS mic + amplifier + small board; the same class of parts hobbyists use for bat detectors on Raspberry Pi. MEMS mics can reach ~100 kHz (Vande Velde et al., 2025). <b>Target</b> under ₹1,500 per ear.</li>
+<li><b>Data cost:</b> a click count is a few bytes; a day's status fits in about 150 bytes per tray.</li>
+<li><b>Risks:</b> live-plant accuracy unknown; field noise; licence needed for commercial use. Plan: test cut stems → cowpea → polyhouse; report misses openly.</li>
+</ul>
+
+<h2><span class="n">13</span>Impact</h2>
+<ul>
+<li><b>Space:</b> ISRO's CROPS experiment germinated cowpea seeds in orbit in 4 days (Jan 2025); its next phase is 30–45 days. Longer missions need plants that warn on their own.</li>
+<li><b>Farms:</b> earlier warning means water when needed, not by habit; less loss.</li>
+<li><b>Inclusion:</b> spoken alerts in Tamil, Hindi, English; no screen, no reading needed.</li>
+</ul>
+
+<h2><span class="n">14</span>Business options (ideas, not validated)</h2>
+<table>
+<tr><th>Model</th><th>Who pays</th><th>Note</th></tr>
+<tr><td>Sensor + monthly alert service</td><td>Polyhouse / vertical-farm owners</td><td>Hardware once, alerts as subscription</td></tr>
+<tr><td>Research kit</td><td>Agri universities, plant labs</td><td>Ear + software + data export</td></tr>
+<tr><td>Space payload partnership</td><td>Space agencies and their partners</td><td>Acoustic channel for plant habitats</td></tr>
+</table>
+<p>Commercial use would need a licence from Tel Aviv University's patent. Say: "Right now we are a research prototype; the business comes after live-plant results."</p>
+
+<h2 class="pb"><span class="n">15</span>The two master questions</h2>
+<p>Almost every hard question is one of these two in disguise. Learn the structure, not the words. Each answer has four beats; you can stop after any beat.</p>
+
+<div class="mq">
+<h3>Master Question 1 · "Why should this exist?"</h3>
+<div class="q">Covers: Isn't this useless? A soil sensor does this. Why would anyone use it? Big companies would have done it. Why is this the best? What's new? Why Mars? I won't use this.</div>
+<div class="step"><span class="k">1</span><div><b>Agree with the fair part.</b> "You're right, a soil sensor is great for water, and for one home plant it's enough."</div></div>
+<div class="step"><span class="k">2</span><div><b>Name what is new.</b> "Sapsonic is the only one that asks the plant itself. A soil sensor reads soil; a camera reads leaves after the damage shows. The plant clicks before it looks dry, and a cut stem clicks too, which no soil sensor sees."</div></div>
+<div class="step"><span class="k">3</span><div><b>Name where only sound works.</b> "On Mars: no light in a dust storm, Earth up to 22 minutes away, two weeks of no commands every 26 months, a weak link. Sound needs no light and sends bytes, not photos. One ear covers a whole rack."</div></div>
+<div class="step"><span class="k">4</span><div><b>Why now, why us.</b> "The science is from 2023, it's patented, and normal devices can't hear above 20 kHz, so nobody has packaged it. We did the first step: a working AI on the real recordings, a crew console and a speaking alert. We don't say 'best'; we say 'different, and it works where others go blind.'"</div></div>
+</div>
+
+<div class="mq">
+<h3>Master Question 2 · "How do I know it's real?"</h3>
+<div class="q">Covers: Is this fake / just a demo? Is it your work? What's your accuracy, prove it. Did you field test? 77% is low. Is it overfitting? Is the demo live? Will it work in a noisy farm? Did you just copy the paper?</div>
+<div class="step"><span class="k">1</span><div><b>Separate theirs and ours.</b> "The discovery and recordings are Tel Aviv University's, published in <i>Cell</i>. We trained our own model on their open data, built the console and the voice alerts."</div></div>
+<div class="step"><span class="k">2</span><div><b>Give the proof, with the test method.</b> "We locked away 1,096 recordings before training. On those it tells plant from noise 97% of the time, and thirsty / cut / noise 77%, where guessing is 33%. Five-fold cross-validation gave the same numbers, so it's not a lucky split. The script and results are in our GitHub; anyone can rerun it."</div></div>
+<div class="step"><span class="k">3</span><div><b>Show you know the weak spots.</b> "Most mistakes are thirsty vs cut, worst on tobacco. That's why one click never raises an alarm: a tray needs a vote of 8+ clicks. The demo is a replay of real unseen recordings, not a live greenhouse, and it shows its own mistakes in yellow."</div></div>
+<div class="step"><span class="k">4</span><div><b>Give the next step and how you'd prove it.</b> "No field test yet. Next: an ultrasonic ear under ₹1,500, then cut-stem tests, cowpea, and a VIT polyhouse row, and we'll publish the misses, not just the wins."</div></div>
+</div>
+<div class="box say"><div class="t">Tone</div>Calm, short, no defending. Agree first, then the fact. Saying a weakness before they find it makes you look stronger, not weaker. Never invent a number; "we haven't measured that yet, it's in our next test" is a strong answer.</div>
+
+<h2><span class="n">16</span>Rapid-fire Q&amp;A</h2>
+<table>
+<tr><th style="width:34%">Question</th><th>Answer</th></tr>
+<tr><td>77% is low.</td><td>It's for a hard 3-way question where guessing gets 33%. For plant vs noise it's 97%. And alerts use a vote of many clicks, not one.</td></tr>
+<tr><td>Is it overfitting?</td><td>Tested on 1,096 recordings it never saw; 5-fold cross-validation matches. Lab clips are cleaner than a farm, so live accuracy may be lower; that's our next test.</td></tr>
+<tr><td>The clips aren't grouped by plant; could the test be too easy?</td><td>Possibly, yes. The public files don't say which plant each clip came from, so clips from one plant can land in both train and test. That's why live tests come next.</td></tr>
+<tr><td>Why random forest, not deep learning?</td><td>Small dataset, trains in 30 s, explainable features, runs on a tiny board later.</td></tr>
+<tr><td>What exactly is the input?</td><td>A 2 ms sound clip sampled at 500 kHz (1,000 samples). Output: thirsty / cut / noise plus a confidence.</td></tr>
+<tr><td>What are the features?</td><td>24 numbers: loudness, peak, crest, zero crossings, centre pitch, spread, peak pitch, ringing, and energy in 15 pitch bands from 10 to 160 kHz.</td></tr>
+<tr><td>Is the demo live?</td><td>A replay of real recordings from the test set through our real model. The live ear is the next build.</td></tr>
+<tr><td>Why the human-hearing band on screen?</td><td>To show the clicks are mostly above 20 kHz: that is why nobody hears them.</td></tr>
+<tr><td>Mars air is thin; does sound travel?</td><td>The greenhouse is pressurised for plants, so sound behaves like on Earth.</td></tr>
+<tr><td>Fans and pumps are loud.</td><td>Most machine noise is lower pitched. The model was trained with real greenhouse noise and tells it apart 97% of the time.</td></tr>
+<tr><td>How far can it hear?</td><td>The Tel Aviv team recorded clicks from more than a metre away. Range in a real greenhouse is part of our test plan.</td></tr>
+<tr><td>Which crops?</td><td>Tomato and tobacco in the data; corn, wheat, grape and cactus also click. Cowpea next, the crop ISRO grew in orbit.</td></tr>
+<tr><td>Why is tobacco worse?</td><td>Only 275 thirsty-tobacco clips; more data should help.</td></tr>
+<tr><td>What does the voice use?</td><td>Pre-recorded lines made with Gemini text-to-speech and checked with Whisper; plays offline.</td></tr>
+<tr><td>Is that NASA video yours?</td><td>It's a NASA public-domain photo of the Veggie plant chamber on the ISS, standing in for a greenhouse camera.</td></tr>
+<tr><td>What does it cost?</td><td>Target under ₹1,500 per ear plus a laptop or Raspberry Pi. Not built yet, so it's a target.</td></tr>
+<tr><td>Patent issue?</td><td>Tel Aviv University holds a US patent. We are a student research prototype and credit them; commercial use would need a licence.</td></tr>
+<tr><td>Where's the soil in Soil-Thon?</td><td>Track 4 is remote monitoring of plant growth. Thirst begins in the soil; we hear it in the plant. A soil probe can be our second opinion.</td></tr>
+<tr><td>Why should we pick you?</td><td>A real AI on real data with honest numbers, a working console, a clear Mars story, and a test plan. We show our mistakes; we don't hide them.</td></tr>
+<tr><td>What will you do with the prize?</td><td>Build the ultrasonic ear and run the cut-stem and cowpea tests.</td></tr>
+</table>
+
+<h2><span class="n">17</span>Numbers to memorise</h2>
+<table>
+<tr><td><b>97%</b> plant vs noise (guess 50%)</td><td><b>77%</b> thirsty / cut / noise (guess 33%)</td><td><b>5,477</b> recordings · <b>1,096</b> test</td></tr>
+<tr><td><b>30–50</b> clicks per hour when thirsty</td><td><b>20–100 kHz</b> clicks · humans hear to <b>20 kHz</b></td><td><b>2 ms</b> clips at <b>500 kHz</b></td></tr>
+<tr><td><b>3–22 min</b> Earth–Mars one way</td><td><b>~2 weeks</b> no commands every <b>~26 months</b></td><td><b>2018</b> Opportunity lost in dust storm</td></tr>
+<tr><td><b>Dec 2015</b> ISS zinnia mould</td><td><b>4 days</b> ISRO cowpea sprouted (Jan 2025)</td><td><b>&lt; ₹1,500</b> target per ear</td></tr>
+</table>
+
+<h2><span class="n">18</span>Demo checklist</h2>
+<ol>
+<li><code>git pull</code> in the Sapsonic folder the night before. Then <code>cd prototype\web</code> → <code>py -m http.server 8000</code>.</li>
+<li>Chrome → http://localhost:8000 → Ctrl+F5 → F11. Press Reset. Voice: English. Volume 100%, speaker if possible.</li>
+<li>Rehearse twice: Space (start) → A2 turns red ~T+00:20–00:35 → D (dust storm) → Voice: Tamil → Mark watered.</li>
+<li>Keep the deck PDF open as backup. If the console fails, show slide 5 and describe it. Never fake it.</li>
+<li>Laptop on charger; notifications off; Wi-Fi not needed.</li>
+</ol>
+<p style="margin-top:14pt;color:var(--mute);font-size:9pt">Sources: Khait et al., Cell 186(7), 2023 and Cell Press release (30 Mar 2023); Dryad dataset doi:10.5061/dryad.jwstqjqf7; NASA Science (Perseverance communication delay); NASA JPL (solar conjunction; Opportunity, 2018); Space.com (ISS zinnia, 2016); ISRO CROPS; Vande Velde et al., Forum Acusticum 2025; US patent 12,480,915; NASA Image and Video Library. All accuracy figures come from our own run of <code>prototype/train_sapsonic.py</code>, saved in <code>prototype/results.json</code>.</p>
+</body>
+</html>

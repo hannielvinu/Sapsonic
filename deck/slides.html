@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sapsonic deck</title>
+<style>
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(assets/fonts/space-grotesk-latin-500-normal.woff2); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(assets/fonts/space-grotesk-latin-700-normal.woff2); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; src: url(assets/fonts/instrument-serif-latin-400-normal.woff2); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(assets/fonts/instrument-serif-latin-400-italic.woff2); }
+@font-face { font-family: Inter; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2); }
+
+:root { --ink:#0B0D10; --ink2:#14181E; --line:#262C35; --cream:#F6F0E6; --mute:#9AA3AE;
+        --leaf:#4ADE80; --leafdk:#0F3D27; --rust:#E8642C; --rustdk:#3A1A0C; --sand:#F4C9A0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: 1920px 1080px; margin: 0; }
+body { background: #000; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--ink); color: var(--cream);
+         font-family: Inter, sans-serif; page-break-after: always; }
+.h { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.02; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
+.kicker { font: 600 22px Inter; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); }
+.green { color: var(--leaf); } .rust { color: var(--rust); } .sand { color: var(--sand); } .mute { color: var(--mute); }
+.pad { position: absolute; inset: 96px 120px; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 44px; font: 400 17px Inter; color: #6B7480; }
+.bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.wave { display: flex; align-items: center; gap: 9px; }
+.wave i { display: block; width: 9px; border-radius: 9px; background: currentColor; }
+.tag { display: inline-block; font: 700 18px Inter; letter-spacing: 0.12em; padding: 8px 16px; border-radius: 999px; }
+.num { font-family: "Space Grotesk"; font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; }
+</style>
+</head>
+<body>
+
+<!-- 1. TITLE -->
+<section class="slide" id="s1">
+  <div class="bg" style="background-image:linear-gradient(90deg,rgba(11,13,16,.94) 0%,rgba(11,13,16,.78) 42%,rgba(11,13,16,.15) 75%),url(assets/img/mars_dust_selfie.jpg)"></div>
+  <div class="pad">
+    <div class="kicker">Soil-Thon 2026 &nbsp;·&nbsp; Can you grow your food on Mars or the Moon?</div>
+    <div class="h" style="font-size:220px;margin-top:150px;">Sap<span class="green">sonic</span></div>
+    <div class="serif" style="font-size:76px;margin-top:22px;font-style:italic;">Plants cry before they wilt.<br><span class="sand">Now someone's listening.</span></div>
+    <div class="wave green" data-n="62" data-h="70" style="position:absolute;bottom:40px;left:0;"></div>
+  </div>
+  <div style="position:absolute;right:120px;bottom:70px;text-align:right">
+    <span class="tag" style="background:var(--leaf);color:#06240F">TRACK 4 · REMOTE MONITORING OF PLANT GROWTH</span>
+  </div>
+  <div style="position:absolute;right:40px;top:30px;font:400 15px Inter;color:#cbb8a6">Photo: NASA/JPL-Caltech/MSSS, Mars dust storm, 2018</div>
+</section>
+
+<!-- 2. HOOK -->
+<section class="slide" id="s2">
+  <div class="pad">
+    <div class="kicker">Start with a question</div>
+    <div class="serif" style="font-size:158px;margin-top:80px;">Your plant was crying for days.</div>
+    <div class="serif green" style="font-size:158px;font-style:italic;margin-top:8px;">You just couldn't hear it.</div>
+    <div style="position:absolute;bottom:40px;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+      <div style="border-top:2px solid var(--line);padding-top:26px;">
+        <div class="num" style="font-size:92px;">30–50</div>
+        <div style="font:500 28px Inter;margin-top:14px;">clicks an hour from a stressed plant</div>
+      </div>
+      <div style="border-top:2px solid var(--line);padding-top:26px;">
+        <div class="num" style="font-size:92px;">Loud</div>
+        <div style="font:500 28px Inter;margin-top:14px;">like people talking, but too high for our ears</div>
+      </div>
+      <div style="border-top:2px solid var(--line);padding-top:26px;">
+        <div class="num green" style="font-size:92px;">Early</div>
+        <div style="font:500 28px Inter;margin-top:14px;">it starts before the plant looks dry</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Tel Aviv University, published in Cell, 2023 [1][2]</div>
+</section>
+
+<!-- 3. STORY -->
+<section class="slide" id="s3">
+  <div class="bg" style="left:0;right:auto;width:880px;background-image:url(assets/img/zinnia_iss_2016.jpg);background-position:42% 50%"></div>
+  <div style="position:absolute;left:880px;top:0;bottom:0;width:120px;background:linear-gradient(90deg,rgba(11,13,16,0),var(--ink))"></div>
+  <div style="position:absolute;left:40px;bottom:30px;font:400 15px Inter;color:#ddd">The zinnia that survived, Space Station, Jan 2016. Photo: NASA</div>
+  <div style="position:absolute;left:1000px;right:120px;top:110px;">
+    <div class="kicker">It already happened · Space Station · Dec 2015</div>
+    <div class="h" style="font-size:64px;margin-top:40px;">The flowers got mould.<br><span class="mute">The fix from Earth was still on its way.</span></div>
+    <div style="font:500 30px Inter;margin-top:44px;color:var(--cream)">An astronaut saved them by hand and wrote:</div>
+    <div class="serif sand" style="font-size:70px;font-style:italic;margin-top:24px;">“Our plants aren't looking too good. Would be a problem on Mars.”</div>
+    <div style="font:500 24px Inter;margin-top:26px;" class="mute">— Scott Kelly, NASA astronaut [3]</div>
+  </div>
+</section>
+
+<!-- 4. MARS -->
+<section class="slide" id="s4" style="background:radial-gradient(ellipse at 85% 10%, #4a1d0a 0%, var(--ink) 55%)">
+  <div class="pad">
+    <div class="kicker">Now take that plant to Mars</div>
+    <div class="h" style="font-size:96px;margin-top:30px;">Earth is too far to help.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:110px;">
+      <div><div class="num rust" style="font-size:220px;">22<span style="font-size:70px"> min</span></div>
+        <div style="font:500 30px Inter;margin-top:20px;">for one message to reach Mars, at worst [4]</div></div>
+      <div><div class="num rust" style="font-size:220px;">2<span style="font-size:70px"> weeks</span></div>
+        <div style="font:500 30px Inter;margin-top:20px;">with no commands at all, every 26 months [5]</div></div>
+      <div><div class="num rust" style="font-size:220px;">2018</div>
+        <div style="font:500 30px Inter;margin-top:20px;">a dust storm silenced NASA's Opportunity rover forever [6]</div></div>
+    </div>
+    <div class="serif" style="position:absolute;bottom:10px;font-size:64px;font-style:italic;">So the greenhouse must <span class="green">notice by itself.</span></div>
+  </div>
+</section>
+
+<!-- 5. LISTEN -->
+<section class="slide" id="s5">
+  <div class="bg" style="background-image:linear-gradient(180deg,rgba(11,13,16,.72),rgba(11,13,16,.9)),url(assets/img/veggie_iss.jpg)"></div>
+  <div class="pad" style="text-align:center;">
+    <div class="h" style="font-size:96px;margin-top:20px;">What if the greenhouse<br>could <span class="green">hear</span> its plants?</div>
+    <div style="position:relative;margin:70px auto 0;width:1500px;height:260px;display:flex;align-items:center;justify-content:center;">
+      <div class="wave green" data-n="96" data-h="240" data-seed="9"></div>
+      <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(74,222,128,.25)">
+        <div style="width:0;height:0;border-left:64px solid var(--ink);border-top:40px solid transparent;border-bottom:40px solid transparent;margin-left:14px"></div>
+      </div>
+    </div>
+    <div style="font:700 30px Inter;letter-spacing:.14em;margin-top:56px;">LISTEN · A REAL THIRSTY TOMATO · SLOWED 11×</div>
+    <div class="serif sand" style="font-size:52px;font-style:italic;margin-top:30px;">Tiny air bubbles snap inside the stem as it dries.</div>
+  </div>
+  <div class="foot" style="color:#9aa">Recording: Tel Aviv University public dataset [1][7]. Background photo: Veggie plant chamber, Space Station, NASA</div>
+</section>
+
+<!-- 6. HOW -->
+<section class="slide" id="s6">
+  <div class="pad">
+    <div class="kicker">How Sapsonic works</div>
+    <div class="h" style="font-size:80px;margin-top:24px;">Listen. Understand. <span class="green">Speak up.</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;position:relative;">
+      <div style="position:absolute;left:60px;right:60px;top:58px;height:4px;background:linear-gradient(90deg,var(--rust),var(--rust) 40%,var(--leaf) 60%,var(--leaf))"></div>
+      <!-- steps -->
+      <div class="step" data-c="rust" data-n="1" data-t="Ear" data-d="An ultrasonic mic sits near the plants" data-tag="NEXT BUILD"></div>
+      <div class="step" data-c="rust" data-n="2" data-t="Find clicks" data-d="Picks plant clicks out of the live sound" data-tag="NEXT BUILD"></div>
+      <div class="step" data-c="leaf" data-n="3" data-t="Name it" data-d="Thirsty, cut, or just noise. Trained on real plant recordings" data-tag="BUILT"></div>
+      <div class="step" data-c="leaf" data-n="4" data-t="Speak" data-d="“Your plant is thirsty” in English, Tamil, Hindi" data-tag="BUILT"></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;background:var(--leafdk);border-radius:28px;padding:34px 44px;display:flex;align-items:center;gap:36px;">
+      <div class="tag" style="background:var(--leaf);color:#06240F;white-space:nowrap">LIVE TODAY</div>
+      <div style="font:500 32px Inter;line-height:1.3;">A real pot with a soil probe. Dry soil: the plant asks for water, out loud. Water it: <i class="serif" style="font-size:40px">“Thank you.”</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. WHY LISTEN -->
+<section class="slide" id="s7">
+  <div class="pad">
+    <div class="kicker">Why listen, not watch?</div>
+    <div class="h" style="font-size:80px;margin-top:24px;">On Mars, a camera is the <span class="rust">wrong sense.</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:80px;">
+      <div class="cmp" data-big="0" data-unit="light needed" data-cam="Camera: blind in a dust storm or the two-week Moon night"></div>
+      <div class="cmp" data-big="1" data-unit="ear per rack" data-cam="Camera: needs a clear view of every single plant"></div>
+      <div class="cmp" data-big="~150" data-unit="bytes a day" data-cam="Camera: hourly photos need megabytes over a weak link"></div>
+    </div>
+  </div>
+  <div class="foot">~150 bytes = 24 hourly counts × 3 sound types × 2 bytes. Cheap ultrasonic mics already run hobby bat detectors on a Raspberry Pi [8][9].</div>
+</section>
+
+<!-- 8. TWO WORLDS -->
+<section class="slide" id="s8">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:960px;background-image:linear-gradient(180deg,rgba(11,13,16,.55),rgba(11,13,16,.92)),url(assets/img/mars_perseverance.jpg);background-size:cover;background-position:center"></div>
+  <div style="position:absolute;left:960px;top:0;bottom:0;right:0;background:radial-gradient(ellipse at 70% 20%,#123d26 0%,var(--ink) 70%)"></div>
+  <div style="position:absolute;left:120px;top:110px;width:740px;">
+    <div class="kicker sand">Mars &amp; Moon</div>
+    <div class="h" style="font-size:60px;margin-top:22px;">India is already growing plants in space.</div>
+    <div style="font:500 30px Inter;line-height:1.35;margin-top:30px;">ISRO sprouted cowpea seeds in orbit in just 4 days (Jan 2025). The next run is 30–45 days long [10]. <span class="sand">Those plants need someone listening.</span></div>
+  </div>
+  <div style="position:absolute;left:1060px;top:110px;width:740px;">
+    <div class="kicker green">Earth, today</div>
+    <div class="h" style="font-size:60px;margin-top:22px;">A farmer waters when the plant asks.</div>
+    <div style="font:500 30px Inter;line-height:1.35;margin-top:30px;">Not by guesswork. One ear for a whole polyhouse row. <span class="green">In Tamil, Hindi or English, out loud.</span></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;">
+    <div class="serif" style="font-size:78px;font-style:italic;">Plants cry before they wilt. <span style="color:#0f7a3d">Now someone's listening.</span></div>
+    <div style="font:500 22px Inter;color:#555;margin-top:12px;">Next: build the ear · test on cowpea · test in a real polyhouse</div>
+  </div>
+  <div style="position:absolute;left:30px;top:24px;font:400 15px Inter;color:#cbb8a6">Photo: NASA/JPL-Caltech/MSSS, Perseverance on Mars</div>
+</section>
+
+<!-- 9. REFERENCES -->
+<section class="slide" id="s9">
+  <div class="pad">
+    <div class="kicker">References</div>
+    <ol id="refs" style="margin-top:44px;padding-left:40px;font:400 24px/1.5 Inter;color:#C9CED6;"></ol>
+  </div>
+</section>
+
+<script>
+// waves
+document.querySelectorAll('.wave').forEach(w => {
+  const n = +w.dataset.n, H = +w.dataset.h; let r = +(w.dataset.seed || 5);
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) {
+    const spike = i % 11 === 5 ? 1 : 0.12 + 0.3 * rnd();
+    const b = document.createElement('i'); b.style.height = Math.max(8, H * spike) + 'px';
+    b.style.opacity = spike === 1 ? 1 : 0.55; w.appendChild(b);
+  }
+});
+// steps
+document.querySelectorAll('.step').forEach(s => {
+  const col = s.dataset.c === 'rust' ? 'var(--rust)' : 'var(--leaf)';
+  const tagBg = s.dataset.c === 'rust' ? 'var(--rustdk)' : 'var(--leafdk)';
+  s.innerHTML = `<div style="width:120px;height:120px;border-radius:50%;background:var(--ink);border:4px solid ${col};display:flex;align-items:center;justify-content:center;margin-left:0;position:relative" class="num"><span style="font-size:56px;color:${col}">${s.dataset.n}</span></div>
+  <div class="h" style="font-size:44px;margin-top:30px">${s.dataset.t}</div>
+  <div style="font:400 26px/1.35 Inter;color:var(--mute);margin-top:14px;padding-right:40px;min-height:110px">${s.dataset.d}</div>
+  <div class="tag" style="margin-top:22px;background:${tagBg};color:${col}">${s.dataset.tag}</div>`;
+});
+// comparisons
+document.querySelectorAll('.cmp').forEach(c => {
+  c.innerHTML = `<div style="background:var(--ink2);border:2px solid var(--line);border-radius:28px;padding:48px 44px;height:600px;display:flex;flex-direction:column">
+    <div class="num green" style="font-size:180px">${c.dataset.big}</div>
+    <div class="h" style="font-size:42px;margin-top:16px">${c.dataset.unit}</div>
+    <div style="margin-top:auto;border-top:2px solid var(--line);padding-top:24px;font:400 25px/1.35 Inter;color:var(--mute)">${c.dataset.cam}</div></div>`;
+});
+// references
+const refs = [
+ "Khait I. et al. Sounds emitted by plants under stress are airborne and informative. Cell 186(7), 2023. doi.org/10.1016/j.cell.2023.03.009",
+ "Cell Press news release, 30 Mar 2023: 30–50 clicks per hour; sounds before visible dehydration. eurekalert.org/news-releases/983739",
+ "Space.com: How this flower was saved from Space Station mold (2016). space.com/31702",
+ "NASA Science: talking to Perseverance takes 3 to 22 minutes one way. science.nasa.gov/blog/speaking-percys-language-how-to-talk-so-perseverance-will-listen",
+ "NASA JPL: Mars missions pause commanding during solar conjunction. jpl.nasa.gov/news/mars-missions-to-pause-commanding-in-june-due-to-sun",
+ "NASA JPL: Opportunity hunkers down during dust storm (2018). jpl.nasa.gov/news/opportunity-hunkers-down-during-dust-storm",
+ "Recorded plant sounds dataset (CC0), Dryad. doi.org/10.5061/dryad.jwstqjqf7",
+ "Vande Velde J. et al. Plant health monitoring using acoustics. Forum Acusticum 2025. doi.org/10.61782/fa.2025.0682",
+ "Raspberry Pi: Ultrasonically detect bats with Raspberry Pi. raspberrypi.com/news/ultrasonically-detect-bats-with-raspberry-pi",
+ "ISRO: CROPS, a leap in space biological experiments. isro.gov.in/CROPS.html",
+ "Photos: NASA Image and Video Library (public domain): PIA22486, iss046e017207, iss045e168328, PIA24542",
+];
+document.getElementById('refs').innerHTML = refs.map(r => `<li style="margin-bottom:6px">${r}</li>`).join('');
+</script>
+</body>
+</html>

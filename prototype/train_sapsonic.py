@@ -11,6 +11,7 @@ Writes (next to this script):
     confusion.png         confusion matrix on the held-out test set
     web/audio/*.wav       real clicks slowed 11x so a human can hear them
     web/results.json, web/confusion.png   copies for the web demo
+    web/replay.json       held-out real clips + the model's verdicts, for the Mars greenhouse console
 """
 import io, json, os, re, sys, wave, zipfile, shutil
 from collections import Counter, defaultdict
@@ -108,10 +109,12 @@ def slowed_montage(clips, sr_in, path, slow=None, gap_s=0.45):
 
 def evaluate(X, y, names, title):
     """Held-out test (20%, stratified) + 5-fold cross-validation, against a 'guess the biggest class' baseline."""
-    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
+    idx_tr, idx_te = train_test_split(np.arange(len(y)), test_size=0.2, stratify=y, random_state=SEED)
+    Xtr, Xte, ytr, yte = X[idx_tr], X[idx_te], y[idx_tr], y[idx_te]
     clf = RandomForestClassifier(n_estimators=400, class_weight="balanced", random_state=SEED, n_jobs=-1)
     clf.fit(Xtr, ytr)
     pred = clf.predict(Xte)
+    clf.held_out_ = (idx_te, pred, clf.predict_proba(Xte))
     cvp = cross_val_predict(RandomForestClassifier(n_estimators=400, class_weight="balanced", random_state=SEED, n_jobs=-1),
                             X, y, cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
     majority = Counter(ytr).most_common(1)[0][0]
@@ -124,6 +127,28 @@ def evaluate(X, y, names, title):
         "majority_guess_accuracy": round(100 * np.mean(np.array(yte) == majority), 1),
         "confusion_test": confusion_matrix(yte, pred, labels=names).tolist(),
     }, clf
+
+def export_replay(items, clf, path, per_folder=80):
+    """Held-out sounds only (never used in training) + what the trained model said about each one.
+    The console replays these real recordings; its verdicts are the model's verdicts, mistakes included."""
+    import base64
+    idx_te, pred, proba = clf.held_out_
+    classes = list(clf.classes_)
+    clips, per = [], Counter()
+    for i, pr, pb in zip(idx_te, pred, proba):
+        _, key, (kind, plant), sr, x = items[i]
+        if per[key] >= per_folder:
+            continue
+        per[key] += 1
+        x = x - x.mean(); x = x / (np.abs(x).max() + 1e-12)
+        x = x[: 1000] if len(x) > 1000 else x
+        w = base64.b64encode((np.clip(x, -1, 1) * 127).astype(np.int8).tobytes()).decode()
+        clips.append({"folder": key, "plant": plant, "truth": kind, "pred": str(pr), "sr": int(sr), "w": w,
+                      "p": {c: round(float(v), 3) for c, v in zip(classes, pb)}})
+    correct = sum(c["pred"] == c["truth"] for c in clips)
+    json.dump({"source": "Khait et al. 2023, Dryad doi:10.5061/dryad.jwstqjqf7 (CC0); held-out test clips only",
+               "n": len(clips), "correct": correct, "clips": clips}, open(path, "w"))
+    return len(clips), correct
 
 def main():
     if len(sys.argv) < 2:
@@ -172,6 +197,9 @@ def main():
         pick = group[:12] if key != "empty pot" else group[:6]
         slow, secs = slowed_montage([g[0] for g in pick], pick[0][1], os.path.join(HERE, "web", "audio", fname + ".wav"))
         audio[fname] = {"clicks": len(pick), "slowed_by": slow, "seconds": secs}
+
+    n_rep, ok_rep = export_replay(items, clf3, os.path.join(HERE, "web", "replay.json"))
+    print(f"replay pack: {n_rep} held-out clips, model right on {ok_rep}")
 
     # how much data a day of "listening" costs vs sending video
     res = {

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapsonic · Mars Greenhouse Console</title>
+<style>
+@font-face { font-family: Jakarta; font-weight: 700; src: url(fonts/plus-jakarta-sans-latin-700-normal.woff2); }
+@font-face { font-family: Jakarta; font-weight: 800; src: url(fonts/plus-jakarta-sans-latin-800-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2); }
+:root { --bg:#0C0A09; --panel:#16120F; --panel2:#1E1915; --line:#2E2620; --ink:#F7F1EA; --mute:#A39889;
+        --mars:#F26B3A; --leaf:#4ADE80; --red:#F43F5E; --amber:#FBBF24; --sky:#60A5FA; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 500 clamp(12px, 1.05vw, 18px)/1.35 Inter, system-ui, sans-serif;
+       display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+body.storm { background: #1a0d05; }
+body.storm::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, rgba(242,107,58,.22), rgba(60,25,8,.35)); }
+.h { font-family: Jakarta, sans-serif; font-weight: 800; letter-spacing: -.02em; }
+header { display: flex; align-items: center; gap: 2vw; padding: 1.2vh 2vw; border-bottom: 1px solid var(--line); }
+.brand { font: 800 clamp(20px, 2.1vw, 38px) Jakarta; letter-spacing: -.02em; }
+.brand span { color: var(--mars); }
+.sub { color: var(--mute); font-size: .9em; }
+.pill { display: inline-flex; align-items: center; gap: .5em; padding: .45em .9em; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); font-weight: 600; white-space: nowrap; }
+.dot { width: .6em; height: .6em; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 10px var(--leaf); }
+.paused .dot { background: var(--mute); box-shadow: none; }
+#stormPill { display: none; background: #4a1d08; border-color: var(--mars); color: #FFD3BF; }
+body.storm #stormPill { display: inline-flex; }
+main { display: grid; grid-template-columns: 1.05fr 1.25fr .95fr; gap: 1.2vw; padding: 1.4vh 2vw; min-height: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.4vh 1.1vw; min-height: 0; display: flex; flex-direction: column; }
+.ptitle { font: 700 .8em Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); display: flex; justify-content: space-between; align-items: center; margin-bottom: 1vh; }
+/* trays */
+.trays { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: .9vw; flex: 1; min-height: 0; }
+.tray { position: relative; background: var(--panel2); border: 2px solid var(--line); border-radius: 16px; padding: 1.2vh .9vw; display: flex; flex-direction: column; transition: border-color .3s, background .3s; overflow: hidden; }
+.tray .name { font: 800 1.25em Jakarta; }
+.tray .kind { color: var(--mute); font-size: .85em; }
+.tray .state { margin-top: auto; font: 800 1.6em Jakarta; letter-spacing: -.01em; }
+.tray .meta { color: var(--mute); font-size: .82em; margin-top: .3vh; min-height: 2.4em; }
+.tray canvas { width: 100%; height: 4.2vh; margin-top: .6vh; }
+.tray button { margin-top: .8vh; display: none; }
+.tray.thirsty { border-color: var(--red); background: #2a0f15; } .tray.thirsty .state { color: var(--red); }
+.tray.thirsty button.water { display: block; }
+.tray.cut { border-color: var(--amber); background: #2a2008; } .tray.cut .state { color: var(--amber); }
+.tray.cut button.check { display: block; }
+.tray.ok .state { color: var(--leaf); }
+.tray .ring { position: absolute; right: .9vw; top: 1.2vh; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--mute); opacity: .35; }
+.tray .ring.hit { animation: hit .6s ease-out; }
+@keyframes hit { 0% { background: var(--mars); opacity: 1; box-shadow: 0 0 0 0 rgba(242,107,58,.7); } 100% { opacity: .35; box-shadow: 0 0 0 1.2em rgba(242,107,58,0); } }
+/* ear */
+.ear canvas { width: 100%; display: block; border-radius: 12px; background: #0A0807; }
+#wave { height: 21vh; } #spec { height: 24vh; margin-top: 1vh; }
+.legend { display: flex; justify-content: space-between; color: var(--mute); font-size: .8em; margin-top: .5vh; }
+.verdict { margin-top: 1.4vh; display: flex; align-items: center; gap: 1vw; padding: 1.2vh 1vw; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); }
+.verdict .big { white-space: nowrap; font: 800 2.3em Jakarta; letter-spacing: -.02em; }
+.verdict .conf { font: 700 1.1em Inter; color: var(--mute); }
+.bar { flex: 1; height: 1vh; background: #2a221c; border-radius: 1vh; overflow: hidden; } .bar i { display: block; height: 100%; width: 0; background: var(--leaf); transition: width .25s; }
+.stillpill { display: none; color: var(--leaf); font-weight: 700; } body.storm .stillpill { display: inline; }
+/* right */
+.cam { position: relative; height: 17vh; border-radius: 12px; overflow: hidden; background: #000; }
+.cam img { width: 100%; height: 100%; object-fit: cover; transition: filter 1.2s; }
+body.storm .cam img { filter: brightness(.04) saturate(0); }
+.cam .blind { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; font: 800 1.2em Jakarta; color: #fff; }
+body.storm .cam .blind { display: flex; }
+.cam .lab { position: absolute; left: .6vw; bottom: .5vh; font-size: .75em; color: #ddd; text-shadow: 0 1px 2px #000; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: .5vh .8vw; margin-top: 1.2vh; align-items: baseline; }
+.kv b { font: 800 1.35em Jakarta; text-align: right; }
+.kv .s { color: var(--mute); font-size: .85em; }
+.good { color: var(--leaf); } .bad { color: var(--mars); }
+#log { margin-top: 1.2vh; flex: 1; overflow: hidden; font: 500 .82em/1.5 Inter; color: var(--mute); border-top: 1px solid var(--line); padding-top: .8vh; }
+#log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#log .al { color: var(--ink); font-weight: 700; }
+#log .miss { color: var(--amber); }
+footer { display: flex; align-items: center; gap: .8vw; padding: 1.1vh 2vw 1.3vh; border-top: 1px solid var(--line); flex-wrap: wrap; }
+button, select { font: 700 1em Inter; color: var(--ink); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: .7em 1.1em; cursor: pointer; }
+button:hover, button:focus-visible, select:focus-visible { outline: 2px solid var(--mars); }
+button.primary { background: var(--mars); border-color: var(--mars); color: #1a0a03; }
+button.on { background: #4a1d08; border-color: var(--mars); color: #FFD3BF; }
+.note { margin-left: auto; color: var(--mute); font-size: .78em; max-width: 46vw; text-align: right; }
+#gate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(12,10,9,.94); z-index: 9; text-align: center; padding: 4vw; }
+#gate div { max-width: 900px; } #gate h2 { font: 800 2.2em Jakarta; margin-bottom: 1em; }
+#gate code { background: var(--panel2); padding: .2em .5em; border-radius: 6px; }
+</style>
+</head>
+<body class="paused">
+<header>
+  <div><div class="brand">Sap<span>sonic</span></div><div class="sub">Mars Greenhouse Console</div></div>
+  <span class="pill" id="status"><span class="dot"></span><span id="statusTxt">Standby</span></span>
+  <span class="pill">Mission time <b id="clock" style="margin-left:.3em">T+00:00</b></span>
+  <span class="pill">Earth: <b style="margin-left:.3em">up to 22 min</b>&nbsp;one way</span>
+  <span class="pill" id="stormPill">🌪 Dust storm: no sunlight</span>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="ptitle"><span>Growing trays</span><span>clicks / last hour</span></div>
+    <div class="trays" id="trays"></div>
+  </section>
+
+  <section class="panel ear">
+    <div class="ptitle"><span>The ear · last sound heard</span><span class="stillpill">● hearing in the dark</span></div>
+    <canvas id="wave"></canvas>
+    <div class="legend"><span>2 milliseconds of sound</span><span id="waveSrc">—</span></div>
+    <canvas id="spec"></canvas>
+    <div class="legend"><span><b style="color:var(--sky)">■</b> what human ears can hear (up to 20 kHz)</span><span>pitch → 250 kHz</span></div>
+    <div class="verdict">
+      <div><div class="sub">Sapsonic says</div><div class="big" id="vText">—</div></div>
+      <div class="bar"><i id="vBar"></i></div>
+      <div class="conf" id="vConf">—</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="ptitle"><span>Camera vs ear</span></div>
+    <div class="cam"><img src="img/veggie_camera.jpg" alt="Camera view of the plant chamber"><div class="blind">NO LIGHT<br>camera is blind</div><div class="lab">Camera · plant chamber (NASA photo)</div></div>
+    <div class="kv">
+      <span>Crew alerted by Sapsonic</span><b id="kCrew" class="good">—</b>
+      <span class="s">If Earth had to spot it (22 min down + 22 min back)</span><b id="kEarth" class="bad">—</b>
+      <span>Data sent to Earth: Sapsonic</span><b id="kBytes" class="good">0 B</b>
+      <span class="s">Camera, 1 photo per tray per hour (200 KB each, assumed)</span><b id="kCam" class="bad">0 KB</b>
+    </div>
+    <div id="log"></div>
+  </section>
+</main>
+
+<footer>
+  <button class="primary" id="go">▶ Start mission</button>
+  <button id="storm">🌪 Dust storm</button>
+  <button id="snd" class="on">🔊 Hear clicks: on</button>
+  <select id="lang" aria-label="Alert language"><option value="en">English</option><option value="ta">தமிழ் Tamil</option><option value="hi">हिंदी Hindi</option></select>
+  <button id="reset">↺ Reset</button>
+  <span class="note" id="note">Mission replay at 60× time-lapse: real plant recordings (Tel Aviv University, CC0) that our model never saw in training. Every verdict is our trained model's own answer, mistakes included. Clicks are played 11× slower so humans can hear them.</span>
+</footer>
+
+<div id="gate"><div><h2>One step first</h2><p>Run <code>python train_sapsonic.py PlantSounds.zip</code> once. It trains the model and writes <code>web/replay.json</code>: real plant sounds the model never saw, with its verdicts. This console never invents a sound.</p></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const LABEL = { thirsty: 'THIRSTY', cut: 'STEM CUT', noise: 'Just noise' };
+const COLOR = { thirsty: getComputedStyle(document.documentElement).getPropertyValue('--red'), cut: '#FBBF24', noise: '#A39889' };
+
+// ---- trays and their story (minutes of mission time; 1 real second = 1 minute) ----
+const TRAYS = [
+  { name: 'Tray 1', kind: 'Tomato', plan: [] },
+  { name: 'Tray 2', kind: 'Tomato', plan: [{ at: 8, pool: 'dry tomato', rate: [0.25, 0.75], ramp: 30 }] },
+  { name: 'Tray 3', kind: 'Tobacco', plan: [{ at: 34, pool: 'dry tobacco', rate: [0.3, 0.6], ramp: 20 }] },
+  { name: 'Tray 4', kind: 'Tomato', plan: [{ at: 56, pool: 'cut tomato', rate: [0.9, 0.35], ramp: 15 }] },
+];
+const NOISE_RATE = 0.12;            // background sounds per real second, per tray
+let PACK = null, pools = {}, t = 0, running = false, timer = null, trays = [], firstAlert = null, sent = 0, actx = null;
+
+async function load() {
+  try {
+    const r = await fetch('replay.json'); if (!r.ok) throw 0;
+    PACK = await r.json();
+    for (const c of PACK.clips) {
+      const b = atob(c.w), a = new Float32Array(b.length);
+      for (let i = 0; i < b.length; i++) { let v = b.charCodeAt(i); if (v > 127) v -= 256; a[i] = v / 127; }
+      c.x = a; (pools[c.folder] = pools[c.folder] || []).push(c);
+    }
+    log(`Loaded ${PACK.n} real held-out sounds · model right on ${PACK.correct} of them`, 'al');
+  } catch (e) { $('gate').style.display = 'flex'; }
+}
+const pick = key => { const p = pools[key] || pools['dry tomato'] || []; return p.length ? p[Math.floor(Math.random() * p.length)] : null; };
+const noisePick = () => Math.random() < .5 ? (pick('empty pot') || pick('greenhouse noises')) : (pick('greenhouse noises') || pick('empty pot'));
+
+function buildTrays() {
+  $('trays').innerHTML = '';
+  trays = TRAYS.map((T, i) => {
+    const el = document.createElement('div'); el.className = 'tray ok';
+    el.innerHTML = `<span class="ring"></span><div class="name">${T.name}</div><div class="kind">${T.kind}</div>
+      <canvas></canvas><div class="state">Healthy</div><div class="meta">Listening…</div>
+      <button class="water">💧 Water it</button><button class="check">✔ Checked</button>`;
+    $('trays').appendChild(el);
+    const tr = { T, el, events: [], active: null, state: 'ok', resolved: false, since: null };
+    el.querySelector('.water').onclick = () => resolve(tr, 'fine');
+    el.querySelector('.check').onclick = () => resolve(tr, 'fine');
+    return tr;
+  });
+}
+
+function resolve(tr, clip) {
+  tr.active = null; tr.resolved = true; tr.events = [];
+  setState(tr, 'ok', 'Healthy', 'Crew responded. Back to quiet.');
+  say(clip); log(`${tr.T.name}: crew responded`, 'al');
+}
+
+function setState(tr, s, txt, meta) {
+  tr.state = s; tr.el.className = 'tray ' + s;
+  tr.el.querySelector('.state').textContent = txt;
+  if (meta !== undefined) tr.el.querySelector('.meta').textContent = meta;
+}
+
+// ---- audio ----
+function ctx() { return actx = actx || new AudioContext(); }
+function playClick(x) {
+  if (!$('snd').classList.contains('on')) return;
+  const c = ctx(), buf = c.createBuffer(1, x.length + 400, 44100), d = buf.getChannelData(0);
+  for (let i = 0; i < x.length; i++) d[i + 200] = x[i] * .9;        // 500 kHz recording played at 44.1 kHz ≈ 11× slower
+  const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.start();
+}
+const speech = []; let speaking = false;
+function say(kind) {
+  speech.push(`audio/${kind}_${$('lang').value}.wav`); if (!speaking) nextSay();
+}
+function nextSay() {
+  const src = speech.shift(); if (!src) { speaking = false; return; }
+  speaking = true; const a = new Audio(src); a.onended = a.onerror = () => setTimeout(nextSay, 250); a.play().catch(() => nextSay());
+}
+
+// ---- drawing (real samples, real spectrum computed here) ----
+function fit(cv) { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; return cv.getContext('2d'); }
+function drawWave(x, col) {
+  const cv = $('wave'), g = fit(cv), W = cv.width, H = cv.height;
+  g.strokeStyle = '#2E2620'; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 2 * devicePixelRatio; g.beginPath();
+  for (let i = 0; i < x.length; i++) { const px = i / (x.length - 1) * W, py = H / 2 - x[i] * H * .45; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+  g.stroke();
+}
+function drawSpec(x, sr, col) {
+  const n = x.length, half = Math.floor(n / 2), mag = new Float32Array(half);
+  for (let k = 1; k < half; k++) { let re = 0, im = 0; const w = 2 * Math.PI * k / n;
+    for (let i = 0; i < n; i++) { const h = .5 - .5 * Math.cos(2 * Math.PI * i / (n - 1)); re += x[i] * h * Math.cos(w * i); im -= x[i] * h * Math.sin(w * i); }
+    mag[k] = Math.hypot(re, im); }
+  const nyq = sr / 2, bars = 50, bw = nyq / bars, vals = new Float32Array(bars);
+  for (let k = 1; k < half; k++) { const f = k * sr / n, b = Math.min(bars - 1, Math.floor(f / bw)); vals[b] += mag[k] * mag[k]; }
+  let mx = 0; for (const v of vals) mx = Math.max(mx, v);
+  const cv = $('spec'), g = fit(cv), W = cv.width, H = cv.height, bwp = W / bars;
+  g.fillStyle = 'rgba(96,165,250,.16)'; g.fillRect(0, 0, (20000 / nyq) * W, H);
+  for (let b = 0; b < bars; b++) { const v = Math.sqrt(vals[b] / (mx || 1)), h = v * H * .92;
+    g.fillStyle = (b + .5) * bw < 20000 ? '#60A5FA' : col; g.fillRect(b * bwp + 2, H - h, bwp - 4, h); }
+}
+function sparkline(tr) {
+  const cv = tr.el.querySelector('canvas'), g = fit(cv), W = cv.width, H = cv.height, bins = 30, cnt = new Array(bins).fill(0);
+  for (const e of tr.events) { if (e.pred === 'noise') continue; const age = t - e.t; if (age < 60) cnt[bins - 1 - Math.floor(age / 2)]++; }
+  const mx = Math.max(3, ...cnt), bw = W / bins;
+  cnt.forEach((c, i) => { g.fillStyle = tr.state === 'thirsty' ? '#F43F5E' : tr.state === 'cut' ? '#FBBF24' : '#4ADE80'; const h = c / mx * H; g.fillRect(i * bw + 1, H - h, bw - 2, h); });
+}
+
+// ---- log ----
+const fmt = m => `T+${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
+function log(msg, cls = '') { const d = document.createElement('div'); d.className = cls; d.textContent = (running || t ? fmt(t) + '  ' : '') + msg; $('log').prepend(d); while ($('log').children.length > 40) $('log').lastChild.remove(); }
+
+// ---- one heard sound ----
+function hear(tr, clip, isNoise) {
+  const pred = clip.pred, conf = clip.p[pred] || 0, col = COLOR[pred] || '#4ADE80';
+  tr.events.push({ t, pred });
+  tr.events = tr.events.filter(e => t - e.t < 60);
+  const r = tr.el.querySelector('.ring'); r.classList.remove('hit'); void r.offsetWidth; r.classList.add('hit');
+  drawWave(clip.x, col); drawSpec(clip.x, clip.sr, col);
+  $('waveSrc').textContent = `${tr.T.name} · real recording`;
+  $('vText').textContent = LABEL[pred]; $('vText').style.color = col;
+  $('vBar').style.width = Math.round(conf * 100) + '%'; $('vBar').style.background = col;
+  $('vConf').textContent = Math.round(conf * 100) + '% sure';
+  const truth = clip.truth, miss = truth !== pred;
+  log(`${tr.T.name}: heard a sound → ${LABEL[pred].toLowerCase()} (${Math.round(conf * 100)}%)${miss ? ' · model mistake: it was ' + LABEL[truth].toLowerCase() : ''}`, miss ? 'miss' : '');
+  if (pred !== 'noise') playClick(clip.x);
+  decide(tr);
+}
+
+function decide(tr) {
+  const recent = (k, win) => tr.events.filter(e => e.pred === k && t - e.t < win).length;
+  const th = recent('thirsty', 30), cu = recent('cut', 20), plant = tr.events.filter(e => e.pred !== 'noise').length;
+  tr.el.querySelector('.meta').textContent = `${plant} plant clicks in the last hour`;
+  if (tr.state === 'ok' && cu >= 3) alert(tr, 'cut', 'STEM DAMAGED', 'cut');
+  else if (tr.state === 'ok' && th >= 4) alert(tr, 'thirsty', 'THIRSTY', 'alert');
+  sparkline(tr);
+}
+function alert(tr, s, txt, clip) {
+  setState(tr, s, txt);
+  say(clip);
+  sent += 6;
+  log(`ALERT ${tr.T.name}: ${txt.toLowerCase()} · crew told out loud`, 'al');
+  if (firstAlert === null) { firstAlert = t; $('kCrew').textContent = fmt(t); $('kEarth').textContent = fmt(t + 44); }
+}
+
+// ---- mission loop: 10 ticks per real second ----
+function tick() {
+  const dt = .1; t += dt; $('clock').textContent = fmt(t);
+  for (const tr of trays) {
+    if (Math.random() < NOISE_RATE * dt) { const c = noisePick(); if (c) hear(tr, c, true); }
+    if (!tr.resolved) for (const p of tr.T.plan) {
+      if (t < p.at) continue;
+      const f = Math.min(1, (t - p.at) / p.ramp), rate = p.rate[0] + (p.rate[1] - p.rate[0]) * f;
+      if (Math.random() < rate * dt) { const c = pick(p.pool); if (c) hear(tr, c); }
+    }
+    if (Math.floor(t * 10) % 20 === 0) sparkline(tr);
+  }
+  if (Math.floor(t * 10) % 10 === 0) {   // once per mission minute
+    const hrs = t / 60, cam = trays.length * 200 * Math.ceil(hrs);           // 1 photo per tray per started hour
+    $('kBytes').textContent = (sent + trays.length * 6 * Math.ceil(hrs)) + ' B'; // 6-byte status per tray per hour + alerts
+    $('kCam').textContent = cam >= 1024 ? (cam / 1024).toFixed(1) + ' MB' : cam + ' KB'; }
+}
+function start() {
+  if (!PACK) return; ctx();
+  running = !running; document.body.classList.toggle('paused', !running);
+  $('go').textContent = running ? '⏸ Pause' : '▶ Resume'; $('statusTxt').textContent = running ? 'Listening' : 'Paused';
+  if (running) { timer = setInterval(tick, 100); if (t === 0) log('Mission started · 4 trays · ear listening', 'al'); } else clearInterval(timer);
+}
+function reset() {
+  clearInterval(timer); running = false; t = 0; firstAlert = null; sent = 0; speech.length = 0;
+  document.body.classList.add('paused'); $('go').textContent = '▶ Start mission'; $('statusTxt').textContent = 'Standby';
+  $('clock').textContent = 'T+00:00'; ['kCrew', 'kEarth'].forEach(k => $(k).textContent = '—'); $('kBytes').textContent = '0 B'; $('kCam').textContent = '0 KB';
+  $('log').innerHTML = ''; $('vText').textContent = '—'; $('vConf').textContent = '—'; $('vBar').style.width = 0;
+  fit($('wave')); fit($('spec')); buildTrays();
+  if (PACK) log(`Loaded ${PACK.n} real held-out sounds · model right on ${PACK.correct} of them`, 'al');
+}
+$('go').onclick = start; $('reset').onclick = reset;
+$('storm').onclick = () => { const on = document.body.classList.toggle('storm'); $('storm').classList.toggle('on', on);
+  log(on ? 'Dust storm: sunlight gone, camera blind. Sapsonic keeps listening.' : 'Dust storm over', 'al'); };
+$('snd').onclick = () => { const on = $('snd').classList.toggle('on'); $('snd').textContent = on ? '🔊 Hear clicks: on' : '🔇 Hear clicks: off'; };
+document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); start(); } if (e.key === 'd') $('storm').click(); });
+buildTrays(); load();
+</script>
+</body>
+</html>

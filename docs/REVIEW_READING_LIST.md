@@ -30,6 +30,15 @@ Verification marks:
 | B3 | Vande Velde et al. (2025). Forum Acusticum / EuroNoise 2025, pp. 4427–4434. | https://doi.org/10.61782/fa.2025.0682 | ✅ |
 | B4 | Kilic & Akan (2026). arXiv 2606.16618. **Simulation only**: a preprint, not peer reviewed. Cite it as a model, not as evidence. | https://arxiv.org/abs/2606.16618 | ✅ (preprint) |
 
+## B2. Patent (cite under "prior art and commercial status")
+
+| # | Patent | Link | Status |
+|---|---|---|---|
+| P1 | US 12,480,915 B2, "Plant-monitor". Inventors: Itzhak Khait, Raz Sharon, Yosef Yovel, Lilach Hadany. Assignee: Ramot at Tel Aviv University Ltd. Application US17/270,016, filed 2019-08-20, priority 2018-08-20, granted 2025-11-25. Earlier publication: US20210325346A1 (2021-10-21). CPC codes include G01N29/4481 (neural networks) and G01N33/0098 (plants). Covers sound collectors that pick up airborne sounds from stemmed plants, plus a computer that turns those signals into a plant profile. | https://patents.google.com/patent/US12480915B2/en | ✅ bibliographic data. Claim 1 wording not yet read verbatim |
+| P1b | Related family members (seen only in a summary, so check them): WO2020039434A1, EP3830662A1, PCT/IL2019/050932 | https://patents.google.com/patent/WO2020039434A1/en | 🟡 |
+
+**Why it matters for the paper:** it is prior art. Present your work as a review or a computational study, not as a new device. If Sapsonic is ever commercialised, the core idea is patented in the US, so check freedom to operate. A research paper or a hackathon demo is fine.
+
 ## C. Reviews and perspectives (to position our review and avoid duplicating them)
 
 | # | Paper | Link | Status |

@@ -1,198 +1,213 @@
-# Sapsonic research plan: plant sounds beyond drought, and outside the box
+# Sapsonic research plan: plant sounds beyond drought, and outside the chamber
 
 Two directions:
-1. **New causes:** do plants click differently when the trouble is not drought or cutting (salt, nutrients, over-watering, pests, disease, pesticides, fertiliser or manure), and in crops other than tomato and tobacco?
-2. **Real world:** can plant clicks be detected reliably outside a soundproof chamber (polyhouse, open field)?
+1. **New causes and crops:** do plants emit different ultrasonic clicks under stresses other than drought and cutting (salt, nutrients, waterlogging, pests, disease, pesticides, fertiliser or manure), and in crops other than tomato and tobacco?
+2. **Real world:** can plant clicks be detected reliably outside an acoustic chamber (polyhouse, open field)?
 
-No plan can guarantee acceptance. What reviewers reward is a clear gap, a clean experiment, honest statistics and open data. This plan is built around that.
+No plan can guarantee acceptance. Reviewers reward a clear gap, a clean experiment, honest statistics and open data. This plan is built around that.
+
+**Verification status.** Every fact below was checked against the source itself on 9 Dec 2026, except where marked *[not verified]*. For Khait et al. 2023 we read the full paper text.
 
 ---
 
-## 1. What is already known (verified sources)
+## 1. What is already known
 
-| Finding | Source |
+### 1.1 Khait et al., *Cell* 2023 (read in full) [1]
+*Khait I., Lewin-Epstein O., Sharon R., …, Sade N., Yovel Y., Hadany L. "Sounds emitted by plants under stress are airborne and informative." Cell 186, 1328–1336, 30 March 2023. doi:10.1016/j.cell.2023.03.009*
+
+| Finding | What the paper says |
 |---|---|
-| Tomato and tobacco emit airborne ultrasonic clicks when dried out or cut; unstressed plants are mostly silent | Khait et al., *Cell* 2023 [1] |
-| Clicks can be detected from several metres away, in an acoustic chamber and in a greenhouse | Khait et al. 2023 [1], press release [2] |
-| Click rate follows transpiration and rises then falls as drying continues (hump-shaped) | Khait et al. 2023 [1] |
-| A classifier separated drought from control and cut from intact at roughly 70%; greenhouse classifier reached ~81% balanced accuracy with leave-one-plant-out testing | Khait et al. 2023 / preprint [1][3] |
-| Leading explanation: cavitation (air bubbles) in the water-conducting xylem | Reviews [5][7] |
-| Female moths use plant drought clicks when choosing where to lay eggs; deafened moths lose this preference | Seltzer et al., *eLife* 2025 [6] |
-| Contact acoustic-emission (AE) sensors on stems can flag water stress before wilting, but are point-specific, unstable to attach, noise-sensitive and hard to scale | *Frontiers in Water* review 2026 [8] |
-| Plant ultrasonics for smart agriculture is "still exploratory", with weak quantitative benchmarks and confounding by water stress | *Computers and Electronics in Agriculture* review 2026 [9] |
-| Combined hydrogen-peroxide and water stress studied with acoustic emissions in chilli (*Capsicum annuum*) | PMC article [10] |
-| Ultrasonic emissions also occur during freezing in xylem | PMC article [11] |
-| Hardware survey: electret and MEMS microphones, MEMS reach ~100 kHz | Vande Velde et al., Forum Acusticum 2025 [4] |
-| Multimodal (acoustic + VOC) plant stress localisation is an active topic | arXiv 2026 [12] |
-| Acoustic monitoring is absent from irrigation research in one 24-year regional review | MDPI scoping review [13] |
+| Stresses tested | Drought and stem cutting in detail; sounds also recorded from **tomato infected with tobacco mosaic virus (TMV)** (Figure S3F) |
+| Main species | Tomato (*S. lycopersicum* 'Hawaii 7981') and tobacco (*N. tabacum* 'Samsun NN') |
+| Other species (small survey) | Wheat, corn, grapevine (Cabernet Sauvignon), pincushion cactus (*Mammillaria spinosissima*), henbit (*Lamium amplexicaule*); **not** from woody parts of almond and grapevine |
+| Click rates | Drought: **35.4 ± 6.1 /h (tomato)**, **11.0 ± 1.4 /h (tobacco)**. Cut: **25.2 ± 3.2 /h (tomato)**, **15.2 ± 2.6 /h (tobacco)**. All controls: **below 1 /h** |
+| Setup | Three plants per **50 × 100 × 150 cm acoustic box**, two directional microphones per plant at **10 cm**; controls include pots with soil but no plant, the same plant before treatment, and untreated neighbours |
+| Frequency | Ultrasonic range 20–100 kHz (analysed 20–150 kHz); mean peak frequencies around 50–58 kHz depending on group |
+| Detection distance | Estimated detectable from **3–5 m** ("several meters") |
+| Classification | ~**70%** accuracy for each pair of plant type/stress; **>98%** for plant sounds vs. empty-pot / noise; a CNN separated dry-tomato sounds from empty-greenhouse noise at **99.7%** balanced accuracy (cross-validation); in the greenhouse, drought-stressed vs. control plants were told apart by their number of plant sounds at **84%** balanced accuracy; single sounds from very dry (VWC < 0.01) vs. moister (VWC > 0.05) soil at **81%** balanced accuracy with **leave-one-plant-out** cross-validation |
+| Transpiration | Sounds per hour correlate with transpiration rate, but as dehydration continues **transpiration falls while sound emission does not** |
+| Mechanism | At least part of the sounds likely come from **cavitation** (air bubbles forming and collapsing in the xylem); authors say understanding of the mechanism is "still rudimentary" |
+| Environments | Acoustic chamber and greenhouse only |
 
-**To check in the original paper before citing:** a *Cell* commentary [5] and a *Trends in Plant Science* forum [7] mention clicks during early viral infection (tobacco/tomato mosaic virus). The secondary sources disagree on the details. Read Khait et al. [1] yourselves before using it.
+**The authors' own "Limitations of the study" (this is your strongest citation):**
+1. Only a limited number of species; should be tested on more species from different families.
+2. "Future studies could explore the sounds emitted under different conditions… Other potential conditions include **different pathogens, cold, herbivores attack, UV radiation**, and other life stages of the plant species, such as **flowering**."
+3. The sound emission mechanism is "still rudimentary".
+4. Results were obtained only in an acoustic chamber or a greenhouse. "**Recording and analysis of plant sounds in the field, with a wider range of background noises, would present additional challenges.**"
+
+Your two directions are exactly limitations 2 and 4. Quote them in your introduction.
+
+### 1.2 Other verified work
+
+| Source | What it shows | Use in your paper |
+|---|---|---|
+| Seltzer R., …, Hadany L., Yovel Y. *eLife* 13:RP104700 (2026; preprint 2024). doi:10.7554/eLife.104700 [2] | Female Egyptian cotton leafworm moths (*Spodoptera littoralis*) laid more eggs near speakers playing drought-plant clicks when no plant was present; **with real plants present, preference reversed** to silent plants; deafened moths showed no preference | Plant clicks matter ecologically (pests may hear them) |
+| Charrier G., …, Mayr S. *New Phytologist* 207(3):570–578 (2015). doi:10.1111/nph.13361 [3] | Ultrasonic emissions recorded with contact sensors on branches during **freezing** (mainly Norway spruce) | Another stress (cold) produces emissions; supports "cold" as a direction |
+| Nolf M., …, Mayr S. *New Phytologist* 208(2):625–632 (2015). doi:10.1111/nph.13476 [4] | Time-dependent rate of acoustic emissions estimates xylem cavitation resistance across 16 woody species and 3 crop cultivars | Background on contact acoustic emission and cavitation |
+| Vande Velde J., da Silva B., Touhafi A., Segers L. "Plant Health Monitoring using Acoustics." Forum Acusticum / EuroNoise 2025, pp. 4427–4434. doi:10.61782/fa.2025.0682 [5] | Review of plant acoustics, recording hardware, ML; notes open challenges such as standard protocols | Hardware and related-work section |
+| Ghanghas S., Sihag N., Dhanger P. "Smart water management in agriculture…" *Frontiers in Water* 8 (2026), review. doi:10.3389/frwa.2026.1973897 [6] | States acoustic-emission sensors detect drought-induced cavitation and can indicate water stress before visible wilting; lists limitations: point-specific measurement, limited spatial scalability, sensor-coupling instability, environmental noise, signal attenuation in dense canopies (attributed to Saha & Rastogi 2026) | Limits of **contact** sensors → motivates **airborne** sensing |
+| Nxumalo G.S., Ramabulana T.S., Vilakazi N.F., Nagy A. *AgriEngineering* 8(5):161 (2026), scoping review. doi:10.3390/agriengineering8050161 [7] | Found **no peer-reviewed studies applying acoustic monitoring to irrigation** in South African research (2000–2025) | Shows field acoustic monitoring is under-studied (regional evidence only) |
+| Kilic A.B., Akan O.B. arXiv:2606.16618 (June 2026), preprint [8] | Locates a stress source using acoustic arrival times + VOC models across "agent plants"; **evaluated in simulation only**, not on real plants | Shows interest in field networks; real-plant validation is missing |
+| Godínez-Mendoza P.L., …, Guevara-González R.G. *Plants* 14(16):2591 (2025). doi:10.3390/plants14162591 [9] | **Plays** sound frequencies (from earlier hydric-stress recordings) **to** chilli plants, alone or with hydrogen peroxide, and measures plant responses. It does **not** record emissions from the plants | Cite only as "sound applied to plants", a different question. Do not cite it as evidence of chemical-stress emissions |
+
+*[not verified: pages blocked]* These exist per search results but their content was not checked. Read them before citing:
+- Robert D. "Plant bioacoustics: The sound expression of stress." *Cell* 2023 (commentary on [1]).
+- Hussain M. et al. "Plants can talk: a new era in plant acoustics." *Trends in Plant Science* 2023 (forum).
+- "Tuning into plant ultrasonics: Can acoustics enable smart agriculture?" *Computers and Electronics in Agriculture* 2026.
+- "Plant bioacoustics: decoding ultrasonic emissions." (PubMed 42605891).
 
 ---
 
 ## 2. Gaps in previous work (your "loopholes")
 
-These are the gaps a reviewer will accept as real, because the papers above state or show them.
-
-1. **Only two main species.** Recordings are tomato and tobacco. Other species (wheat, corn, grape, cactus) were shown to click, but with little data. **No Indian crops** (cowpea, chilli, brinjal, okra, rice) have been studied.
-2. **Only two stresses studied in depth:** drought and cutting. Salinity, nutrient deficiency, over-watering, pests, disease and chemicals have little or no airborne-click data. We found no peer-reviewed emission-rate data for herbicide, pesticide or nitrogen stress.
-3. **The water confound.** Clicks are linked to water transport and transpiration [1][9]. Many stresses (salt, pesticide, disease) also change transpiration. So a paper claiming "pesticide makes plants click" will be rejected unless it separates the chemical effect from the water effect. **This is the single biggest reviewer attack, and the biggest opportunity.**
-4. **Mostly controlled conditions.** Most data comes from a soundproof box with microphones about 10 cm away. Real noise sources (wind, rain, insects, bats, rodents, fans, pumps, electronics) are not characterised.
-5. **No detection range or false-alarm numbers in the field.** How far does a click carry in a polyhouse? How many false clicks per hour does an empty polyhouse produce? Nobody has a benchmark.
-6. **Expensive equipment.** Research-grade ultrasonic microphones are costly. Low-cost MEMS microphones have not been validated against them for plant clicks.
-7. **Public data has a leakage risk.** The public clips are not labelled by individual plant, so random train/test splits can put clips from the same plant in both. (We saw this in our own work.) Our 97% / 77% numbers may be optimistic for this reason. Khait et al. used leave-one-plant-out testing for their greenhouse result.
-8. **Single-click classification only.** Work classifies clicks one at a time. Patterns over time (rate, rhythm, day/night cycle, how the pattern changes as stress grows) are barely used.
-9. **No standard benchmark dataset** for plant ultrasonics across species and stresses [9].
+1. **Few species.** Detailed data only for tomato and tobacco; five other taxa in a small survey [1]. **No Indian crops** (cowpea, chilli, brinjal, okra, rice).
+2. **Few stresses.** Drought and cutting in detail; TMV infection shown only briefly [1]. The authors themselves list pathogens, cold, herbivores, UV and flowering as untested [1]. In our search we found **no peer-reviewed airborne-click data for salinity, nutrient deficiency, waterlogging, fertiliser/manure, pesticides or herbicides**. (A search cannot prove absence; do your own Scopus/Google Scholar search and state its date and terms.)
+3. **No field data.** Only chamber and greenhouse; the authors say field recording "would present additional challenges" [1]. No published detection-range or false-alarm numbers for a polyhouse or open field.
+4. **The water confound.** Sound rate correlates with transpiration [1]. Salt, disease and chemicals also change water uptake and transpiration. A claim like "pesticide causes clicks" must show the effect goes **beyond** what water changes explain. (This is our reasoning based on [1]; reviewers will raise it.)
+5. **Contact sensors don't scale.** Stem-mounted acoustic sensors are point-specific and unstable to attach [6]. Airborne microphones avoid this, but low-cost airborne microphones are not validated for plant clicks.
+6. **Mechanism unclear.** Cavitation is proposed for at least part of the sounds; the authors call understanding "rudimentary" [1].
+7. **Leakage in the public data.** The public Dryad clips are not labelled by individual plant [10]; random clip splits can overestimate accuracy. Khait et al. used leave-one-plant-out testing [1]; our own Sapsonic numbers (97%, 77%) used random splits and may be optimistic.
+8. **Per-click focus.** Patterns over hours and days (rate, rhythm, day/night) are much less explored than single-click classification.
 
 ---
 
 ## 3. Research questions (pick 1 main + 1 support)
 
-Pick a narrow question you can answer well. "Plants talk about everything" will be rejected; "Salt-stressed cowpea shows a different click pattern from drought-stressed cowpea, after controlling for transpiration" can be accepted.
+A narrow question you can answer well beats a broad one. "Plants talk about everything" will be rejected.
 
-**Direction A · Real-world detection (most feasible, strongest gap)**
-- A1. How far can a low-cost MEMS ultrasonic microphone detect plant clicks in a polyhouse, compared with a reference microphone?
-- A2. What is the background ultrasonic noise in a polyhouse and an open field (sources, rates, day vs night), and how many false clicks per hour does it create?
-- A3. Can a classifier trained in a chamber still work in a polyhouse? If not, how much field data fixes it?
+**Direction A · Real-world detection**
+- A1. Detection rate of a low-cost ultrasonic MEMS microphone vs. a reference microphone at 10 cm, 50 cm, 1 m, 2 m, 3 m in a polyhouse.
+- A2. Background ultrasonic noise in an empty polyhouse and open field: sources, false "clicks" per hour, day vs. night.
+- A3. Does a classifier trained in a chamber still work in a polyhouse? How much field data is needed to fix it?
 
 **Direction B · New stresses and crops**
-- B1. Does salt stress produce clicks that differ from drought clicks (rate, pitch, shape) in cowpea or chilli?
-- B2. Does over-watering (waterlogging) produce clicks at all? It is a common farm problem and the opposite of drought.
-- B3. Does nutrient deficiency, or excess fertiliser/manure, change click rate, after controlling for soil moisture?
-- B4. Does a pesticide or herbicide change click rate, compared with a water-only spray and a solvent-only spray?
-- B5. Do the click patterns of cowpea, chilli and brinjal differ from tomato under drought?
+- B1. Salt stress vs. drought in cowpea or chilli: rate, pitch and shape of clicks.
+- B2. Waterlogging (over-watering): does it produce clicks at all?
+- B3. Nutrient deficiency or excess fertiliser/manure: changes in click rate, controlling for soil moisture.
+- B4. Pesticide or herbicide: click rate vs. water-only spray and solvent-only spray.
+- B5. Cold or UV (named as open by [1]).
+- B6. Drought clicks in cowpea, chilli, brinjal vs. tomato.
 
-**Suggested combination for a first paper:** **A1 + A2** (real-world detection with a low-cost microphone) **or** **B1 + B2** (salt and waterlogging vs drought in one Indian crop). Both are narrow, new, and doable with your resources.
+**Suggested first paper:** A1 + A2 (low-cost detection in a real polyhouse), **or** B1 + B2 (salt and waterlogging vs. drought in one Indian crop).
 
-**Avoid saying "plants talk" or "casually talk"** in the paper. Reviewers see it as anthropomorphism. Use "acoustic emissions", "acoustic signatures" or "stress-related ultrasonic emissions".
+**Wording:** avoid "plants talk". Use "stress-related airborne ultrasonic emissions".
 
 ---
 
-## 4. Experiment design (what reviewers check first)
+## 4. Experiment design (copy the strengths of [1])
 
-### 4.1 Groups and controls
-- **Treatment groups** plus a **well-watered control** group.
-- **Empty pot with soil** (same soil, same treatment) to catch sounds that come from soil, water or the pot, not the plant.
-- **Dead or detached plant material** as a negative control (optional but strong).
-- For chemicals: **mock spray with water** and **solvent/surfactant-only spray**, so the spraying itself and the wetting are not mistaken for a plant response.
-- For fertiliser/manure: **dose levels** (none, normal, excess) and matching soil-moisture readings.
+### 4.1 Groups and controls ([1] used all of the first three)
+- Well-watered control plants.
+- **Pots with soil but no plant**, given the same treatment.
+- **Self-control:** the same plant recorded before treatment.
+- For chemicals: **water-only spray** and **solvent/surfactant-only spray**.
+- For fertiliser/manure: dose levels (none, recommended, excess).
 
-### 4.2 Replicates and fairness
-- Several plants per group, decided **before** the experiment (do a simple power estimate; ask your statistics faculty).
-- **Randomise** plant positions and recording order.
-- **Blind** the person labelling clicks to the treatment where possible.
-- Record the **same number of hours** per plant, at the same times of day.
+### 4.2 Fairness
+- Several plants per group, number fixed **before** starting (ask your statistics faculty for a power estimate).
+- Randomise positions and recording order; blind the labeller to treatment where possible.
+- Same recording hours per plant; log time of day (emissions vary over the day [1]).
 
-### 4.3 Ground truth: measure the plant, not just the sound
-This is how you beat the water confound.
-- **Soil moisture** (probe) and **pot weight** (daily, for water loss / transpiration).
-- **Leaf temperature** (cheap IR thermometer) and, if available, **stomatal conductance** (porometer) or leaf water potential.
-- Photos at fixed times for visible symptoms.
-- Room **temperature, humidity and light** logs.
-Then test: "Does the treatment change clicks **beyond** what the change in transpiration explains?" (e.g., include transpiration as a covariate in the model).
+### 4.3 Ground truth: measure the plant, not only the sound
+- Soil moisture (volumetric water content) and daily pot weight (water loss).
+- Leaf temperature (IR thermometer); stomatal conductance or leaf water potential if your lab has the equipment.
+- Room temperature, humidity and light.
+- Photos at fixed times.
+Analyse whether treatment changes click rate **after accounting for** transpiration and soil moisture.
 
 ### 4.4 Recording
-- One microphone per plant at a fixed distance (start at 10 cm as in [1], then test longer distances for Direction A).
-- Sampling rate at least 250–500 kHz for a reference microphone; record the low-cost microphone side by side.
-- Save **raw audio + metadata** (plant ID, group, time, distance, mic, temperature, humidity).
-- For field work, record **empty-field / empty-polyhouse** sessions with no plants nearby to measure false clicks.
+- Microphone at 10 cm as in [1], plus longer distances for Direction A.
+- Sampling rate high enough for 20–150 kHz (e.g., 500 kHz as in the public dataset [10]).
+- Save raw audio + metadata (plant ID, group, time, distance, microphone, temperature, humidity).
+- Direction A: record empty polyhouse / empty field sessions to count false clicks.
 
 ### 4.5 Analysis
-- **Leave-one-plant-out** testing (never random clip splits). This closes the leakage gap in section 2.
-- Report **balanced accuracy with confidence intervals**, confusion matrix, and per-class recall. Report chance level.
-- Compare against a **simple baseline** (e.g., click rate alone, or soil moisture alone). If your method doesn't beat soil moisture for water stress, say so; the value may be in stresses soil moisture can't see.
-- For time patterns: click rate per hour, day/night profile, and change over days.
-- For Direction A: detection rate vs distance, false clicks per hour, signal-to-noise ratio.
-- Share code and data (Zenodo, Dryad or GitHub) under an open licence. Open data raises trust and citations.
+- **Leave-one-plant-out** cross-validation [1]. Never random clip splits.
+- Balanced accuracy with confidence intervals, confusion matrix, per-class recall, chance level.
+- Baselines: click rate alone; soil moisture alone.
+- Time patterns: clicks per hour, day/night profile, change over days.
+- Direction A: detection rate vs. distance, false clicks per hour, signal-to-noise ratio.
+- Publish data and code (Zenodo, Dryad or GitHub) with an open licence.
 
 ### 4.6 Safety and ethics
-- Pesticides and herbicides: use recommended doses, gloves, masks, ventilation and proper disposal, with permission from your lab in-charge.
-- Report any plant that died or was excluded, and why.
+Pesticides/herbicides at label doses, with gloves, mask, ventilation, correct disposal, and your lab in-charge's permission. Report excluded plants and why.
 
 ---
 
-## 5. Hardware (low cost)
+## 5. Hardware
 
 | Part | Purpose |
 |---|---|
-| Ultrasonic MEMS microphone + amplifier | Low-cost ear to validate |
-| Reference ultrasonic microphone + recorder (borrow from a bat-research or acoustics lab if possible) | Ground truth for comparison |
-| Raspberry Pi or a fast ADC board | Recording at high sample rate |
-| Soil-moisture probes, kitchen scale, IR thermometer, temperature-humidity logger | Plant ground truth |
-| Simple foam-lined box | Low-cost "quiet chamber" for indoor runs |
-
-Verify each microphone's frequency response in its datasheet before buying.
+| Ultrasonic MEMS microphone + amplifier | Low-cost sensor to validate (check datasheet frequency response) |
+| Reference ultrasonic microphone + recorder (borrow from an acoustics or bat-research lab) | Ground truth |
+| Raspberry Pi or fast ADC board | High-sample-rate recording |
+| Soil-moisture probe, kitchen scale, IR thermometer, temperature-humidity logger | Plant ground truth |
+| Foam-lined box | Low-cost quiet chamber for indoor runs |
 
 ---
 
-## 6. Why papers in this area get rejected, and how to avoid it
+## 6. Why papers get rejected, and the fix
 
 | Rejection reason | Fix |
 |---|---|
-| Overclaiming ("plants talk", "detects all diseases") | Narrow question, careful words, report limits |
-| No controls for soil, water or spraying sounds | Empty pots, mock sprays, solvent controls |
-| Water confound not addressed | Measure transpiration and soil moisture; include as covariate |
-| Data leakage (same plant in train and test) | Leave-one-plant-out testing |
-| Too few plants, no statistics | Pre-decided sample size, confidence intervals, simple tests |
-| Only accuracy, no baseline | Compare with click rate alone and soil moisture alone |
-| Lab results claimed for the field | Separate chamber and field results clearly |
+| Overclaiming ("plants talk") | Narrow question, careful words, list limits |
+| No controls for soil, water or spraying sounds | Empty pots, self-control, mock and solvent sprays |
+| Water confound ignored | Measure transpiration and soil moisture; use as covariates |
+| Data leakage | Leave-one-plant-out |
+| Too few plants, no statistics | Pre-set sample size, confidence intervals |
+| No baseline | Compare with click rate alone and soil moisture alone |
+| Lab results claimed for the field | Report chamber and field results separately |
 | Not reproducible | Share data, code, setup photos, microphone specs |
-| Weak related work | Cite [1]–[13] and explain the exact gap you fill |
-| Predatory journal | Check the journal against Scopus/Web of Science and your university list |
+| Citing unread or misread papers | Read every cited paper; e.g. [9] plays sounds to plants, it does not record them |
+| Predatory journal | Check Scopus / Web of Science and your university list |
 
 ---
 
 ## 7. Paper structure
 
-1. **Title:** specific, e.g. *"Airborne ultrasonic emissions of cowpea under salt and waterlogging stress compared with drought"* or *"Low-cost detection of plant ultrasonic emissions in a polyhouse: range, noise and false alarms"*.
-2. **Abstract:** gap → what you did → main numbers → limit → meaning.
-3. **Introduction:** plant stress monitoring need; Khait et al. [1]; reviews [8][9]; the exact gap from section 2.
-4. **Materials and methods:** plants, treatments, controls, recording, ground-truth measurements, analysis, statistics.
-5. **Results:** click rates by group over time; classifier with leave-one-plant-out; covariate analysis; (field) range and false clicks.
-6. **Discussion:** what's new, the water confound, comparison with [1], limits, next steps (space greenhouses, Indian farms).
+1. **Title** (specific): e.g. *"Airborne ultrasonic emissions of cowpea under salt and waterlogging stress compared with drought"* or *"Low-cost detection of plant ultrasonic emissions in a polyhouse: range, background noise and false alarms."*
+2. **Abstract:** gap → method → main numbers → limit → meaning.
+3. **Introduction:** stress monitoring need; [1] and its limitations; [6] contact-sensor limits; your exact gap.
+4. **Methods:** plants, treatments, controls, recording, ground truth, analysis.
+5. **Results:** click rates over time; leave-one-plant-out classification; covariate analysis; (field) range and false clicks.
+6. **Discussion:** what's new, water confound, comparison with [1], limits, applications (polyhouses, space greenhouses).
 7. **Data and code availability.**
-8. **References.**
 
-**Where to submit (check scope and indexing first):** start with a **preprint** (bioRxiv) to timestamp the idea. Then a peer-reviewed conference (e.g., IEEE sensors or agri-tech conferences) or journals in plant methods, sensors or smart agriculture. Ask your faculty guide which ones your department recognises.
+**Where:** preprint first (bioRxiv), then a peer-reviewed venue your department recognises (sensors, plant methods or smart-agriculture journals/conferences). Ask your guide.
 
 ---
 
-## 8. Suggested timeline (12 weeks)
+## 8. Timeline (12 weeks)
 
 | Weeks | Work |
 |---|---|
-| 1–2 | Read [1], [5]–[9] fully; fix the question; get lab permission; buy/borrow hardware |
-| 3 | Pilot run: 2–3 plants, check microphones, noise and controls |
-| 4–8 | Main experiment with all groups and ground-truth measurements |
-| 9–10 | Analysis with leave-one-plant-out; figures |
-| 11 | Write; faculty review |
+| 1–2 | Read [1] fully (including supplementary Figure S3F) and [2]–[7]; fix the question; lab permission; hardware |
+| 3 | Pilot with 2–3 plants; test microphones, noise, controls |
+| 4–8 | Main experiment with ground-truth measurements |
+| 9–10 | Analysis (leave-one-plant-out), figures |
+| 11 | Writing, faculty review |
 | 12 | Preprint + submission |
 
 ---
 
 ## 9. One-line summary for your guide
 
-"Earlier work proved tomato and tobacco click under drought and cutting in a quiet chamber. We test **[salt and waterlogging stress in cowpea]** / **[detection with a low-cost microphone in a real polyhouse]**, with proper controls for water loss and leave-one-plant-out testing, and we share the data."
+"Khait et al. (Cell 2023) showed tomato and tobacco emit ultrasonic clicks under drought and cutting in a chamber and greenhouse, and named other stresses and field recording as open problems. We test **[salt and waterlogging in cowpea]** / **[low-cost detection in a real polyhouse]**, with controls for water loss and leave-one-plant-out testing, and share the data."
 
 ---
 
-## References
+## References (verified unless marked)
 
-1. Khait I. et al. Sounds emitted by plants under stress are airborne and informative. *Cell* 186(7), 2023. https://www.cell.com/cell/fulltext/S0092-8674(23)00262-3 · PDF: https://www.plant-ditech.com/images/pdf/Sounds_article_-_Khait_et_al_2023.pdf
-2. Cell Press news release: Stressed plants emit airborne sounds that can be detected from over a meter away. https://www.eurekalert.org/news-releases/983739
-3. Khait I. et al. Plants emit informative airborne sounds under stress (bioRxiv preprint). https://www.biorxiv.org/content/10.1101/507590v4.full.pdf
-4. Vande Velde J. et al. Plant health monitoring using acoustics. Forum Acusticum 2025. https://doi.org/10.61782/fa.2025.0682
-5. Robert D. Plant bioacoustics: The sound expression of stress. *Cell* 2023 (commentary). https://www.cell.com/cell/fulltext/S0092-8674(23)00222-2
-6. Seltzer R. et al. Female moths incorporate plant acoustic emissions into their oviposition decision-making process. *eLife* 2025. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12768406/
-7. Hussain M. et al. Plants can talk: a new era in plant acoustics. *Trends in Plant Science* 2023. https://www.cell.com/trends/plant-science/abstract/S1360-1385(23)00205-4
-8. Review on acoustic emission for plant water stress. *Frontiers in Water* 2026. https://www.frontiersin.org/journals/water/articles/10.3389/frwa.2026.1973897/full
-9. Tuning into plant ultrasonics: Can acoustics enable smart agriculture? *Computers and Electronics in Agriculture* 2026. https://www.sciencedirect.com/science/article/pii/S0168169926008720
-10. Stress responses to hydrogen peroxide and hydric stress-related acoustic emissions in *Capsicum annuum*. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12389487/
-11. Ultrasonic emissions during ice nucleation and propagation in plant xylem. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5024006/
-12. Acoustic, VOC, and multimodal stress source localization in the Internet of Plants. arXiv 2026. https://arxiv.org/pdf/2606.16618
-13. Opportunities and challenges of sensor- and acoustic-based irrigation monitoring technologies in South Africa: a scoping review. MDPI 2026. https://www.mdpi.com/2624-7402/8/5/161
-14. Plant bioacoustics: decoding ultrasonic emissions (review). https://pubmed.ncbi.nlm.nih.gov/42605891/
-15. Xylem cavitation resistance can be estimated based on time-dependent rate of acoustic emissions. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4744691/
-16. Dataset: Recorded plant sounds (Khait et al.), Dryad, CC0. https://doi.org/10.5061/dryad.jwstqjqf7
-
-Read every paper you cite in full; some details above come from abstracts and secondary summaries.
+1. Khait I. et al. Sounds emitted by plants under stress are airborne and informative. *Cell* 186:1328–1336 (2023). https://doi.org/10.1016/j.cell.2023.03.009
+2. Seltzer R. et al. Female moths incorporate plant acoustic emissions into their oviposition decision-making process. *eLife* 13:RP104700 (2026). https://doi.org/10.7554/eLife.104700 · https://pmc.ncbi.nlm.nih.gov/articles/PMC12768406/
+3. Charrier G. et al. Ultrasonic emissions during ice nucleation and propagation in plant xylem. *New Phytologist* 207(3):570–578 (2015). https://doi.org/10.1111/nph.13361
+4. Nolf M. et al. Xylem cavitation resistance can be estimated based on time-dependent rate of acoustic emissions. *New Phytologist* 208(2):625–632 (2015). https://doi.org/10.1111/nph.13476
+5. Vande Velde J., da Silva B., Touhafi A., Segers L. Plant Health Monitoring using Acoustics. Forum Acusticum / EuroNoise 2025, pp. 4427–4434. https://doi.org/10.61782/fa.2025.0682
+6. Ghanghas S., Sihag N., Dhanger P. Smart water management in agriculture: convergence of sensors, imaging, AI, precision irrigation, and robotics systems. *Frontiers in Water* 8 (2026). https://doi.org/10.3389/frwa.2026.1973897
+7. Nxumalo G.S., Ramabulana T.S., Vilakazi N.F., Nagy A. Opportunities and challenges of sensor- and acoustic-based irrigation monitoring technologies in South Africa: a scoping review. *AgriEngineering* 8(5):161 (2026). https://doi.org/10.3390/agriengineering8050161
+8. Kilic A.B., Akan O.B. Acoustic, VOC, and Multimodal Stress Source Localization in the Internet of Plants. arXiv:2606.16618 (2026), preprint. https://arxiv.org/abs/2606.16618
+9. Godínez-Mendoza P.L. et al. Stress responses to hydrogen peroxide and hydric stress-related acoustic emissions (MHAF) in *Capsicum annuum* L. *Plants* 14(16):2591 (2025). https://doi.org/10.3390/plants14162591
+10. Khait I. et al. Recorded plant sounds (dataset). Dryad, CC0. https://doi.org/10.5061/dryad.jwstqjqf7
+11. *[not verified]* Robert D. Plant bioacoustics: The sound expression of stress. *Cell* (2023). https://www.cell.com/cell/fulltext/S0092-8674(23)00222-2
+12. *[not verified]* Hussain M. et al. Plants can talk: a new era in plant acoustics. *Trends in Plant Science* (2023). https://www.cell.com/trends/plant-science/abstract/S1360-1385(23)00205-4
+13. *[not verified]* Tuning into plant ultrasonics: Can acoustics enable smart agriculture? *Computers and Electronics in Agriculture* (2026). https://www.sciencedirect.com/science/article/pii/S0168169926008720

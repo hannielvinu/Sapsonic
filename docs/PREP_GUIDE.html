@@ -301,7 +301,7 @@ img.fig { width: 100%; border-radius: 4pt; border: 1px solid var(--line); margin
 <tr><th style="width:34%">Question</th><th>Answer</th></tr>
 <tr><td>77% is low.</td><td>It's for a hard 3-way question where guessing gets 33%. For plant vs noise it's 97%. And alerts use a vote of many clicks, not one.</td></tr>
 <tr><td>Is it overfitting?</td><td>Tested on 1,096 recordings it never saw; 5-fold cross-validation matches. Lab clips are cleaner than a farm, so live accuracy may be lower; that's our next test.</td></tr>
-<tr><td>The clips aren't grouped by plant; could the test be too easy?</td><td>Possibly, yes. The public files don't say which plant each clip came from, so clips from one plant can land in both train and test. That's why live tests come next.</td></tr>
+<tr><td>Could the test be too easy (same plant in training and test)?</td><td>We checked. When we test only on plants the model never heard, the scores stay close: 75% instead of 77%, and 97% for plant vs noise. A harder test is new background noise, where it drops; that is why field tests come next.</td></tr>
 <tr><td>Why random forest, not deep learning?</td><td>Small dataset, trains in 30 s, explainable features, runs on a tiny board later.</td></tr>
 <tr><td>What exactly is the input?</td><td>A 2 ms sound clip sampled at 500 kHz (1,000 samples). Output: thirsty / cut / noise plus a confidence.</td></tr>
 <tr><td>What are the features?</td><td>24 numbers: loudness, peak, crest, zero crossings, centre pitch, spread, peak pitch, ringing, and energy in 15 pitch bands from 10 to 160 kHz.</td></tr>

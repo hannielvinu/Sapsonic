@@ -33,4 +33,4 @@ Open **http://localhost:8000** in Chrome or Edge, full screen (F11). Laptop volu
 ## Honest lines for Q&A
 - The sounds and the finding are from Tel Aviv University (Cell, 2023). **What we built:** the program that tells the sounds apart, the Mars greenhouse console with voice alerts, and the Mars design.
 - The console is a **replay** of real recordings, not a live greenhouse. If asked: "These are real plant sounds our model never heard in training; the live ultrasonic ear is our next build."
-- Public clips are not grouped by plant, so our accuracy may be higher than in a real greenhouse. We say so.
+- Tested on unseen plants the scores stay close (75% vs 77%; 97% plant vs noise). New background noise is harder, so real-greenhouse accuracy may be lower. We say so.

@@ -66,7 +66,7 @@ Your two directions are exactly limitations 2 and 4. Quote them in your introduc
 4. **The water confound.** Sound rate correlates with transpiration [1]. Salt, disease and chemicals also change water uptake and transpiration. A claim like "pesticide causes clicks" must show the effect goes **beyond** what water changes explain. (This is our reasoning based on [1]; reviewers will raise it.)
 5. **Contact sensors don't scale.** Stem-mounted acoustic sensors are point-specific and unstable to attach [6]. Airborne microphones avoid this, but low-cost airborne microphones are not validated for plant clicks.
 6. **Mechanism unclear.** Cavitation is proposed for at least part of the sounds; the authors call understanding "rudimentary" [1].
-7. **Leakage in the public data.** The public Dryad clips are not labelled by individual plant [10]; random clip splits can overestimate accuracy. Khait et al. used leave-one-plant-out testing [1]; our own Sapsonic numbers (97%, 77%) used random splits and may be optimistic.
+7. **Generalisation to new environments.** The public Dryad clips carry plant IDs in their file names [10]. In our re-analysis, accuracy barely drops on unseen plants (thirsty/cut/noise 77.4% → 75.1%; plant vs noise 97.2% → 97.2%), but plant-vs-noise falls to 75.9% when the background-noise recording session is unseen. The dataset has only 5 noise sessions, so this is preliminary, but it points to new environments as the real obstacle.
 8. **Per-click focus.** Patterns over hours and days (rate, rhythm, day/night) are much less explored than single-click classification.
 
 ---
